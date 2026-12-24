@@ -6,6 +6,9 @@
 # Band: defaults to 923.0 MHz = AS923, the band legal for Thailand. Buy an
 # AS923 (920-925 MHz) module — a US 915 / EU 868 unit is illegal to transmit
 # here and may not even tune. Override with: DECK_LORA_FREQ=868.0 deck-lora ...
+# Power: defaults to 14 dBm (25 mW). With a ~2 dBi whip that keeps radiated power
+# under 50 mW EIRP, the light-approval limit for 920-925 MHz in Thailand (NBTC
+# TS 1033-2560). Override with DECK_LORA_POWER=<5..23>.
 # Wiring: RFM9x on SPI0 — SCK=GPIO11, MOSI=GPIO10, MISO=GPIO9, CS=CE1/GPIO7,
 # RST=GPIO25, 3V3, GND. Enable the bus: dtparam=spi=on in config.txt, reboot.
 set -euo pipefail
@@ -13,11 +16,13 @@ set -euo pipefail
 PY=/opt/cyberdeck/venv/bin/python3
 [[ -x $PY ]] || { echo "venv missing — run: sudo os/upgrades/setup-upgrades.sh" >&2; exit 1; }
 FREQ="${DECK_LORA_FREQ:-923.0}"
+POWER="${DECK_LORA_POWER:-14}"
 
-exec "$PY" - "$FREQ" "$@" <<'PY'
+exec "$PY" - "$FREQ" "$POWER" "$@" <<'PY'
 import sys
 freq = float(sys.argv[1])
-args = sys.argv[2:]
+power = int(sys.argv[2])
+args = sys.argv[3:]
 try:
     import board, busio, digitalio
     import adafruit_rfm9x
@@ -25,7 +30,7 @@ try:
     cs = digitalio.DigitalInOut(board.CE1)
     rst = digitalio.DigitalInOut(board.D25)
     rfm = adafruit_rfm9x.RFM9x(spi, cs, rst, freq)
-    rfm.tx_power = 20
+    rfm.tx_power = power
 except Exception as e:
     sys.exit("RFM9x init failed (%s).\nCheck wiring and that dtparam=spi=on is set." % e)
 
@@ -33,7 +38,7 @@ cmd = args[0] if args else "recv"
 if cmd == "send":
     msg = (args[1] if len(args) > 1 else "").encode()
     rfm.send(msg)
-    print("sent %d bytes @ %.1f MHz" % (len(msg), freq))
+    print("sent %d bytes @ %.1f MHz, %d dBm" % (len(msg), freq, power))
 else:
     import time
     secs = float(args[1]) if len(args) > 1 else 30.0

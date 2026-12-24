@@ -20,13 +20,25 @@
 #dtoverlay=gpio-key,gpio=22,active_low=1,gpio_pull=up,keycode=28,label=ENCCLICK
 
 # Screen-side buttons (3x 16mm momentary). Example: F1/F2/F3 (59/60/61).
+# DECKBTN3 is on GPIO5 (not 25): GPIO25 is the LoRa reset line (deck-lora).
+# Full pin map: docs/PINOUT.md.
 #dtoverlay=gpio-key,gpio=23,active_low=1,gpio_pull=up,keycode=59,label=DECKBTN1
 #dtoverlay=gpio-key,gpio=24,active_low=1,gpio_pull=up,keycode=60,label=DECKBTN2
-#dtoverlay=gpio-key,gpio=25,active_low=1,gpio_pull=up,keycode=61,label=DECKBTN3
+#dtoverlay=gpio-key,gpio=5,active_low=1,gpio_pull=up,keycode=61,label=DECKBTN3
 
-# Safe shutdown on the main power switch (works with the Joy-IT board's
-# soft-off; gpio 3 also wakes the Pi from halt).
-#dtoverlay=gpio-shutdown,gpio_pin=3,active_low=1,gpio_pull=up
+# Power button.
+# Pi 5: wire the 12 mm momentary to the board's J2 "PWR BUT" pads instead —
+#   press = boot, press = clean shutdown, no GPIO or overlay needed.
+# Pi 4: use the line below. It is on GPIO21, NOT GPIO3: GPIO3 is I2C SCL, shared
+#   by the PN532 (direct wiring) and the DS3231 RTC. GPIO21 shuts down cleanly
+#   but cannot wake a halted Pi 4 — use the power board's button to power on.
+#dtoverlay=gpio-shutdown,gpio_pin=21,active_low=1,gpio_pull=up
+
+# Pi 5 fed from a 5 A buck on the 5V header pins (docs/POWER.md): the Pi can't
+# negotiate USB-PD there, so tell it the supply is good for 5 A, or it caps the
+# USB ports at 600 mA (screen touch, keyboard and trackball all hang off USB).
+# Also run once: sudo rpi-eeprom-config --edit  ->  PSU_MAX_CURRENT=5000
+#usb_max_current_enable=1
 
 # 10.1" 1280x800 HDMI panel: KMS normally reads the mode from EDID, so no
 # config is needed. If the cheap panel reports bad EDID (blank/wrong res),
