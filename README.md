@@ -40,6 +40,7 @@ cyberdeck/
 ├── apps/            # your programs + programming utilities for the deck — see apps/README.md
 │   │                #   grimoire (offline search+RAG), deck-gpio (HW prototyper), deck-* tools
 ├── docs/            # BUILD-GUIDE.pdf — illustrated 11-step assembly + commissioning guide
+│                    #   GETTING-STARTED.md (start here), PINOUT.md, POWER.md, PRINTING-A1.md
 ├── SIZING.md        # measured dimensions of every module (via FreeCADCmd)
 ├── BOM.md           # priced bill of materials with best-part picks
 ├── SHOPPING.md      # checkbox price checklists: Amazon (USD) + Shopee/Lazada (THB)
@@ -49,12 +50,19 @@ cyberdeck/
 
 ## Hardware summary (see `hardware/Hardware list.md` for links)
 
-- Raspberry Pi 5 8GB + Joy-IT power module + aluminium cooler case
+- Raspberry Pi 5 8GB + 5 A buck (or Pi 4B + Joy-IT PiEnergy Mini, 3 A) + active cooler — see `docs/POWER.md`
 - 10.1" IPS touch LCD, NOS C-450 TKL keyboard
 - NP-F battery (7.2 V → 5.1 V), trackball (Logitech Marble donor), rotary encoder
 - Assorted switches, LEDs, self-locking connectors, pogo pins, HDMI ribbon
 
 ## Workflow
+
+**New build? Start with [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md)** — the
+order to buy, print, bench-test, install and assemble, with checked Thai prices
+(`SHOPPING.md`), the conflict-free pin map (`docs/PINOUT.md`), the power plan
+(`docs/POWER.md` — the upstream 3 A board is too small for a Pi 5) and A1 print
+settings (`docs/PRINTING-A1.md`).
+
 
 1. **Customise parts** — open files from `hardware/DFCD STEP files/` in FreeCAD
    (installed on this PC, v1.1.1). Save modified versions into `hardware-custom/`
