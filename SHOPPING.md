@@ -11,7 +11,7 @@ Exact upstream product links: `hardware/Hardware list.md`. Specs rationale:
 ### Core
 - [ ] Raspberry Pi 5 8GB (or 16GB for local LLMs) — ~$120–168 (8GB) / ~$205 (16GB)
 - [ ] Official Pi 5 Active Cooler — ~$6–10
-- [ ] Joy-IT power management board (Pi 3/4/5) — ~$30–40 *(or StromPi 3 equivalent)*
+- [ ] Power stage: Pi 5 → 5 A buck, Pololu D36V50F5 — ~$45 / Pi 4B → Joy-IT PiEnergy Mini (3 A only) — ~$30 *(see `docs/POWER.md`)*
 - [ ] SanDisk Extreme 64 GB microSD A2 — ~$12
 - [ ] Official RTC battery (Pi 5 J5 connector) — ~$5 *(Pi 4 instead: DS3231 module ~$5)*
 - [ ] Official M.2 HAT+ — ~$13–15 *(optional, Pi 5 only)*
@@ -50,6 +50,37 @@ Exact upstream product links: `hardware/Hardware list.md`. Specs rationale:
 
 **Amazon total ≈ $530–650** (with optional NVMe + SDR; ~$430 without)
 
+## Checked Thai prices — 2026-12-24
+
+Real prices read from Thai shop pages on 2026-12-24 (Bangkok). Everything in
+Checklists A and B below is still a June 2026 **estimate** unless it appears in
+this table. Prices include VAT unless noted. Cytron Thailand (the official Pi
+distributor) was not readable that day (its site sits behind a human check), so
+check it yourself before buying the Pi.
+
+| Part | Shop | Price | Stock / note |
+|---|---|---|---|
+| Raspberry Pi 5 8GB | ArtronShop (artronshop.co.th) | **฿4,601** | Flash-sale price; stock field didn't load — confirm before paying. **Cheapest found** |
+| Raspberry Pi 5 8GB | RS Thailand (th.rs-online.com) | ฿4,809.80 | Read from a stored copy of the page, date unclear — recheck |
+| Raspberry Pi 5 8GB | Cybertice | ฿8,420 | In stock, but ~80% markup — skip |
+| Raspberry Pi 5 8GB | Arduitronics | ฿11,885 | Sold out — skip |
+| Raspberry Pi 4B 4GB | RS Thailand | ฿2,952.04 | Stored copy, date unclear — recheck |
+| Raspberry Pi 4B 4GB | Cybertice | ฿5,400 | Out of stock |
+| 5 A buck regulator (Pololu D36V50F5) | Pololu / DigiKey Marketplace TH | US$44.95 | Needed for a Pi 5 — see `docs/POWER.md`; THB price + shipping not checked |
+| PN532 NFC module | ArtronShop | ฿159 | Stock not shown |
+| RP2040 board, 4 MB (Pico-style) | ArtronShop | ฿164 | Not labelled as the official Pico — check its pin labels match GP4/5/16–20 before using it in the comms module |
+| Official 64 GB microSD | ArtronShop | ฿435 | Sold out; SanDisk Extreme A2 is the alternative |
+| KY-040 / EC11 rotary encoder module | Cybertice | ฿35–65 | The scroll module wants a **bare EC11 with push switch**; a KY-040 is an EC11 soldered to a small board, so desolder it or buy the bare part |
+| 10.1" HDMI touch screen | Cybertice | ฿3,450 | **1024×600** — not the 1280×800 panel the frame was drawn around; buy only if its outer size is ~229×149 mm |
+| Pi cooling fan (generic) | Cybertice | ฿50 | Not the official Pi 5 Active Cooler |
+
+**Not found in stock at a Thai shop that day:** an **AS923 (920–925 MHz)** LoRa
+module (Cybertice only listed 433 MHz boards), the **NP-F970** packs, and the
+**Logitech Trackman Marble** — Logitech has stopped making it, so plan on a used
+one (Kaidee, Facebook Marketplace, eBay). For LoRa, an RFM95W "868/915 MHz"
+module tunes to 923 MHz fine and is what most AS923 builds use; DigiKey Thailand
+stocks Adafruit's breakout (part 3072).
+
 ## Checklist B — Shopee / Lazada Thailand (THB)
 
 *Same items, Thai-market estimates (~36 ฿/$). Electronics small parts are
@@ -60,7 +91,7 @@ markup.*
 ### Core
 - [ ] Raspberry Pi 5 8GB — ~฿5,000–6,500 (shortage markup common; check Cytron TH)
 - [ ] Pi 5 Active Cooler — ~฿250–350
-- [ ] Pi power management board (Joy-IT/StromPi equivalent, X1200-series UPS HAT also works) — ~฿900–1,400
+- [ ] Power stage: **Pi 5 → 5 A buck (Pololu D36V50F5 class, ≥5.5 V input)** ~฿1,600+ / **Pi 4B → Joy-IT PiEnergy Mini (3 A)** — see `docs/POWER.md`. Don't buy XL4015 boards (need ≥8 V in)
 - [ ] SanDisk Extreme 64 GB A2 — ~฿350–450
 - [ ] RTC battery for Pi 5 J5 / DS3231 module for Pi 4 — ~฿100–180 / ~฿50–90
 - [ ] M.2 HAT+ (official or Waveshare clone) — ~฿450–700 *(optional)*
@@ -81,6 +112,8 @@ markup.*
 - [ ] Tactile buttons ×10 + LEDs ×4 + resistors — ~฿80–150
 - [ ] Aviation connectors set (0B ×6, 2B ×1, Y2M ×2) — ~฿900–1,400
 - [ ] Pogo pins ×2 — ~฿60–100
+- [ ] Inline blade fuse holder + 5 A / 7.5 A fuse (battery +) — ~฿40–80
+- [ ] 18 AWG silicone wire, red + black, 1 m each (5 V run) — ~฿60–100
 - [ ] RTL-SDR V4 + antenna kit — ~฿1,200–1,600 *(optional; generic RTL2832U ~฿500 works for FM but is worse on AM)*
 - [ ] PN532 NFC/RFID module (I2C) — ~฿180–250 *(optional, deck-rfid or comms module)*
 - [ ] LoRa module **AS923 / 920–925 MHz** (RFM95W-class) — ~฿430–600 *(optional, deck-lora or comms module; AS923 = legal band in Thailand — confirm freq with seller)*

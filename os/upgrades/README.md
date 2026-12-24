@@ -73,6 +73,8 @@ deck-nas off
 
 ## 4. NFC/RFID — `deck-rfid` (needs a PN532)
 
+Full pin map, with what changed on 2026-12-24 (button 3 → GPIO5, shutdown off GPIO3): `../../docs/PINOUT.md`.
+
 PN532 in **I2C** mode: SDA=GPIO2 (pin 3), SCL=GPIO3 (pin 5), 3V3, GND. Uncomment
 `dtparam=i2c_arm=on`, reboot, then:
 
@@ -83,15 +85,18 @@ deck-rfid poll     # stream UIDs as tags appear
 
 ## 5. LoRa — `deck-lora` (needs an SX127x/RFM9x, AS923)
 
-**Buy the AS923 (920–925 MHz) variant** — that's the band legal in Thailand. A US
-915 / EU 868 module is illegal to transmit on here and may not tune. Wiring (SPI0):
+**Transmit only in 920–925 MHz (AS923)** — that's the band legal in Thailand. Buy a
+module sold as AS923, or an RFM95W/SX1276 "868/915 MHz" module (it tunes to 923 MHz
+in software); don't buy 433 MHz SX1278 boards for this. Power defaults to **14 dBm**
+so the radiated power stays under the 50 mW EIRP light-approval limit (NBTC
+TS 1033-2560) with a ~2 dBi whip; `DECK_LORA_POWER` overrides it. Wiring (SPI0):
 SCK=11, MOSI=10, MISO=9, CS=CE1/GPIO7, RST=GPIO25, 3V3, GND. Uncomment
 `dtparam=spi=on`, reboot, then:
 
 ```bash
 deck-lora send "hello from the deck"   # default 923.0 MHz (AS923)
 deck-lora recv 60                       # listen 60s
-DECK_LORA_FREQ=868.0 deck-lora recv     # override band if you must
+DECK_LORA_FREQ=868.0 deck-lora recv     # override band if you must (abroad)
 ```
 
 ## Files
