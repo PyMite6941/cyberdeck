@@ -72,6 +72,13 @@ Pi 5). Reboot and test with `sudo evtest`.
 LoRa defaults to **923 MHz at 14 dBm** so it stays inside Thailand's 920–925 MHz
 light-approval limit (50 mW EIRP) with a small whip antenna.
 
+## 6b. Privacy switches (optional)
+
+Print the switch module, wire the three toggles to GPIO6/12/13
+(`docs/KILL-SWITCHES.md`), check `deck-killswitch status` shows each flick, then
+`sudo deck-killswitch enable`. From then on the levers decide whether Wi-Fi,
+Bluetooth and new USB devices are allowed.
+
 ## 7. Assemble
 
 `docs/BUILD-GUIDE.pdf`, steps 1–11, with a check at the end of each step.

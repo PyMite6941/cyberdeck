@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""deck-killswitch — physical Wi-Fi, Bluetooth and USB-lock switches.
+
+Three latching toggle switches on the privacy switch module (see
+docs/KILL-SWITCHES.md) are read on GPIO. The switch is the boss: whatever
+position it is in wins, at boot and every few seconds after, even if someone
+turns Wi-Fi back on from the desktop.
+
+    switch       GPIO (BCM)   closed to GND (lever ON)   open (lever OFF)
+    WIFI         6            Wi-Fi allowed               rfkill block wlan
+    BT           12           Bluetooth allowed           rfkill block bluetooth
+    USB          13           new USB devices allowed     new USB devices refused
+                                                          (authorized_default=0)
+
+Fail-safe: a broken or unplugged wire reads as OFF, so radios stay off.
+
+Usage (run as root; the service does this for you):
+    deck-killswitch status      show switch positions and radio/USB state
+    deck-killswitch apply       read the switches once and enforce them
+    deck-killswitch watch       enforce on every change (the systemd service)
+    deck-killswitch enable      install + start the service at boot
+    deck-killswitch disable     stop it (radios go back to software control)
+
+Testing off the Pi:
+    DECK_KS_FAKE="wifi=1,bt=0,usb=0" DECK_KS_DRYRUN=1 deck-killswitch apply
+    DECK_KS_PINS="wifi=6,bt=12,usb=13"   override the pin numbers
+    DECK_KS_SYSFS=/tmp/fake-sys          fake /sys root for the USB part
+"""
+import glob
+import os
+import signal
+import subprocess
+import sys
+import time
+
+SERVICE = "deck-killswitch.service"
+REASSERT_SECONDS = 5          # re-apply this often, so software can't undo a switch
+DEFAULT_PINS = {"wifi": 6, "bt": 12, "usb": 13}
+LABELS = {"wifi": "Wi-Fi", "bt": "Bluetooth", "usb": "USB (new devices)"}
+
+DRYRUN = os.environ.get("DECK_KS_DRYRUN") == "1"
+SYSFS = os.environ.get("DECK_KS_SYSFS", "/sys")
+
+
+def pins():
+    """Pin map, with optional DECK_KS_PINS="wifi=6,bt=12,usb=13" override."""
+    out = dict(DEFAULT_PINS)
+    for part in filter(None, os.environ.get("DECK_KS_PINS", "").split(",")):
+        name, _, num = part.partition("=")
+        if name.strip() in out:
+            out[name.strip()] = int(num)
+    return out
+
+
+# ---------------------------------------------------------------- reading ---
+
+class SwitchReader:
+    """Reads the three switches. True = lever ON (allowed)."""
+
+    def __init__(self):
+        fake = os.environ.get("DECK_KS_FAKE")
+        self.fake = None
+        self.buttons = {}
+        if fake is not None:
+            self.fake = {}
+            for part in filter(None, fake.split(",")):
+                name, _, val = part.partition("=")
+                self.fake[name.strip()] = val.strip() == "1"
+            return
+        # gpiozero ships with Raspberry Pi OS and works on Pi 4 and Pi 5.
+        from gpiozero import Button  # noqa: import here so --help works anywhere
+        for name, pin in pins().items():
+            # pull_up=True: the switch connects the pin to GND when ON.
+            self.buttons[name] = Button(pin, pull_up=True, bounce_time=0.05)
+
+    def read(self):
+        if self.fake is not None:
+            return {n: self.fake.get(n, False) for n in DEFAULT_PINS}
+        return {n: b.is_pressed for n, b in self.buttons.items()}
+
+    def on_change(self, callback):
+        for b in self.buttons.values():
+            b.when_pressed = callback
+            b.when_released = callback
+
+
+# ---------------------------------------------------------------- acting ----
+
+def run(cmd):
+    if DRYRUN:
+        print("DRYRUN:", " ".join(cmd))
+        return 0
+    return subprocess.call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def write(path, value):
+    if DRYRUN and not os.environ.get("DECK_KS_SYSFS"):
+        print("DRYRUN: echo %s > %s" % (value, path))
+        return
+    try:
+        with open(path, "w") as f:
+            f.write(value)
+    except OSError as e:
+        print("deck-killswitch: could not write %s: %s" % (path, e), file=sys.stderr)
+
+
+def set_radio(kind, allowed):
+    # rfkill types: "wlan" for Wi-Fi, "bluetooth" for Bluetooth.
+    run(["rfkill", "unblock" if allowed else "block", kind])
+
+
+def set_usb(allowed):
+    """Lock or unlock *new* USB devices on every USB bus.
+
+    authorized_default=0 means the kernel refuses to talk to any device plugged
+    in from now on (stops BadUSB sticks and 'juice-jacking' cables). Devices
+    already connected — the keyboard, trackball, screen touch — keep working.
+    """
+    for bus in sorted(glob.glob(os.path.join(SYSFS, "bus/usb/devices/usb*"))):
+        write(os.path.join(bus, "authorized_default"), "1" if allowed else "0")
+    if allowed:
+        # Anything plugged in while locked was left unauthorised; let it in now.
+        for dev in glob.glob(os.path.join(SYSFS, "bus/usb/devices/*/authorized")):
+            try:
+                with open(dev) as f:
+                    if f.read().strip() == "0":
+                        write(dev, "1")
+            except OSError:
+                pass
+
+
+def apply(state):
+    set_radio("wlan", state["wifi"])
+    set_radio("bluetooth", state["bt"])
+    set_usb(state["usb"])
+
+
+# ---------------------------------------------------------------- commands --
+
+def radio_blocked(kind):
+    """True/False from rfkill, or None if rfkill isn't available."""
+    try:
+        out = subprocess.run(["rfkill", "list", kind], capture_output=True,
+                             text=True, check=False).stdout
+    except FileNotFoundError:
+        return None
+    if not out.strip():
+        return None
+    return "Soft blocked: yes" in out or "Hard blocked: yes" in out
+
+
+def usb_locked():
+    vals = []
+    for bus in glob.glob(os.path.join(SYSFS, "bus/usb/devices/usb*/authorized_default")):
+        try:
+            with open(bus) as f:
+                vals.append(f.read().strip())
+        except OSError:
+            pass
+    if not vals:
+        return None
+    return all(v == "0" for v in vals)
+
+
+def cmd_status():
+    try:
+        state = SwitchReader().read()
+    except Exception as e:  # gpiozero missing, not a Pi, pin busy...
+        state = None
+        print("switches: unreadable (%s)" % e)
+    if state:
+        for n in DEFAULT_PINS:
+            print("switch %-18s %s   (GPIO%d)" % (LABELS[n], "ON " if state[n] else "OFF", pins()[n]))
+    for kind, label in (("wlan", "Wi-Fi"), ("bluetooth", "Bluetooth")):
+        b = radio_blocked(kind)
+        print("%-25s %s" % (label + " radio", "unknown" if b is None else ("blocked" if b else "allowed")))
+    lk = usb_locked()
+    print("%-25s %s" % ("New USB devices", "unknown" if lk is None else ("refused" if lk else "allowed")))
+    svc = subprocess.run(["systemctl", "is-active", SERVICE], capture_output=True,
+                         text=True, check=False).stdout.strip() if not DRYRUN else "dryrun"
+    print("%-25s %s" % ("Service", svc or "unknown"))
+
+
+def cmd_apply():
+    state = SwitchReader().read()
+    apply(state)
+    print("applied: " + ", ".join("%s %s" % (LABELS[n], "ON" if state[n] else "OFF")
+                                  for n in DEFAULT_PINS))
+
+
+def cmd_watch():
+    try:
+        reader = SwitchReader()
+    except Exception as e:
+        # Fail closed: if the switches can't be read, keep the radios off.
+        print("deck-killswitch: can't read switches (%s); blocking Wi-Fi and Bluetooth"
+              % e, file=sys.stderr)
+        apply({"wifi": False, "bt": False, "usb": True})
+        sys.exit(1)
+
+    last = None
+
+    def enforce(*_):
+        nonlocal last
+        state = reader.read()
+        apply(state)
+        if state != last:
+            print("switches: " + ", ".join("%s %s" % (LABELS[n], "ON" if state[n] else "OFF")
+                                           for n in DEFAULT_PINS), flush=True)
+            last = state
+
+    reader.on_change(enforce)
+    enforce()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    once = os.environ.get("DECK_KS_ONCE") == "1"   # for tests
+    while not once:
+        time.sleep(REASSERT_SECONDS)
+        enforce()
+
+
+def cmd_enable(on):
+    if DRYRUN:
+        print("DRYRUN: systemctl %s --now %s" % ("enable" if on else "disable", SERVICE))
+        return
+    sys.exit(subprocess.call(["systemctl", "enable" if on else "disable", "--now", SERVICE]))
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "status"
+    if cmd in ("-h", "--help", "help"):
+        print(__doc__)
+        return
+    if cmd != "status" and not DRYRUN and os.geteuid() != 0:
+        sys.exit("Run with sudo: sudo deck-killswitch %s" % cmd)
+    {"status": cmd_status, "apply": cmd_apply, "watch": cmd_watch,
+     "enable": lambda: cmd_enable(True), "disable": lambda: cmd_enable(False)
+     }.get(cmd, lambda: sys.exit("unknown command %r — try: deck-killswitch help" % cmd))()
+
+
+if __name__ == "__main__":
+    main(sys.argv)

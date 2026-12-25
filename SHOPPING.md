@@ -31,6 +31,7 @@ Exact upstream product links: `hardware/Hardware list.md`. Specs rationale:
 - [ ] 16 mm momentary switches ×3 — ~$8
 - [ ] 12 mm momentary ×1, 6 mm toggles ×2, slide switch ×1 — ~$8
 - [ ] 12×12 tactile buttons ×10 — ~$5
+- [ ] Mini toggle switches, 6 mm, SPDT ON-ON (MTS-102) ×3 — ~$3 *(privacy switch module)*
 - [ ] 3 mm LEDs ×4 + 330 Ω resistors — ~$5
 - [ ] Aviation self-locking connectors: 0B-style ×6 pairs, 2B ×1, Y2M 8-pin ×2 — ~$40
 - [ ] Pogo pins (battery contacts) ×2 — ~$3
@@ -112,6 +113,7 @@ markup.*
 - [ ] Tactile buttons ×10 + LEDs ×4 + resistors — ~฿80–150
 - [ ] Aviation connectors set (0B ×6, 2B ×1, Y2M ×2) — ~฿900–1,400
 - [ ] Pogo pins ×2 — ~฿60–100
+- [ ] Mini toggle switches, 6 mm bushing, SPDT ON-ON (MTS-102 type) ×3 — ~฿45–90 *(privacy switch module, `docs/KILL-SWITCHES.md`; uses one of the 0B 4-pin pairs above)*
 - [ ] Inline blade fuse holder + 5 A / 7.5 A fuse (battery +) — ~฿40–80
 - [ ] 18 AWG silicone wire, red + black, 1 m each (5 V run) — ~฿60–100
 - [ ] RTL-SDR V4 + antenna kit — ~฿1,200–1,600 *(optional; generic RTL2832U ~฿500 works for FM but is worse on AM)*
