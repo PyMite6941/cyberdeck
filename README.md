@@ -62,7 +62,8 @@ cyberdeck/
 order to buy, print, bench-test, install and assemble, with checked Thai prices
 (`SHOPPING.md`), the conflict-free pin map (`docs/PINOUT.md`), the power plan
 (`docs/POWER.md` — the upstream 3 A board is too small for a Pi 5) and A1 print
-settings (`docs/PRINTING-A1.md`).
+settings (`docs/PRINTING-A1.md`). Add-on modules (DIY trackball, net module and
+more): `docs/ADD-ONS.md`.
 
 
 1. **Customise parts** — open files from `hardware/DFCD STEP files/` in FreeCAD
