@@ -2,6 +2,42 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-25 - Claude (privacy kill switches + two installer fixes)
+
+Matt asked for hardware switches to turn Wi-Fi, Bluetooth and USB on and off,
+inspired by devices that have them.
+
+- **Research:** Librem 5 switches cut power (modem, Wi-Fi/BT, cam/mic);
+  PinePhone DIP switches pull CHIP_EN / power-down pins; old ThinkPads use an
+  rfkill switch the OS obeys. The Pi's Wi-Fi/BT chip has no power line we can
+  reach, so Level 1 = switch-enforced rfkill, Level 2 (documented) = disable the
+  onboard radio and run USB dongles whose 5 V goes through the switches.
+- **`os/upgrades/bin/deck-killswitch` (new):** reads 3 toggles on GPIO6 (WIFI),
+  GPIO12 (BT), GPIO13 (USB) via gpiozero (Pi 4 + Pi 5). OFF -> `rfkill block`,
+  or `authorized_default=0` on every USB bus (new devices refused, existing
+  ones keep working; unlocking authorises anything plugged in meanwhile).
+  Re-applied every 5 s so software can't override a switch; fails closed (a
+  broken wire or unreadable GPIO blocks the radios). status/apply/watch/
+  enable/disable; DECK_KS_FAKE / DECK_KS_DRYRUN / DECK_KS_SYSFS for off-Pi tests.
+- **`os/upgrades/deck-killswitch.service` (new):** runs after systemd-rfkill and
+  before network-pre/NetworkManager/bluetooth so an OFF radio never comes up.
+  Installed by setup-upgrades.sh step 8 but not enabled (an unwired deck would
+  read all OFF and lose Wi-Fi).
+- **Switch module (new):** `os/image/make_switch_module.py` (build123d) writes
+  `hardware-custom/Switch module/` body (74x44x30) + lid (3 x 6.4 mm toggle
+  holes, guard ribs, engraved WIFI/BT/USB/ON labels), STEP/STL/3MF; both solids
+  valid. Bolts to the same rail clamp as the comms module; 4-pin 0B socket.
+- **Docs:** `docs/KILL-SWITCHES.md` (new): inspiration, honest limits, parts,
+  wiring table, test checklist, Level 2 power-cut option. PINOUT, BOM, SHOPPING,
+  PRINTING-A1, GETTING-STARTED, os/upgrades/README, config-upgrades, deck-help
+  and README updated.
+- **Fix:** `setup-upgrades.sh` looked for biometrics in `os/biometrics/`
+  (doesn't exist), so the fingerprint scanner was always skipped -> now
+  `os/upgrades/biometrics/`.
+- **Fix:** `setup-biometrics.sh` used `$DECK_HOME` without setting it; with
+  `set -u` the script aborted. Now set from the deck user.
+- **deck-help:** deck-lora usage no longer lists a `status` command it doesn't have.
+
 ## 2026-12-24 - Claude (working-device pass: power, pins, Thai prices, A1 printing)
 
 Matt asked to get the deck set up as a working device, with a BOM. Review found
