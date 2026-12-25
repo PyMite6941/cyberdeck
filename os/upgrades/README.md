@@ -142,3 +142,18 @@ Uncomment `enable_uart=1` in config.txt and reboot. Full docs in
 
 Python for the hardware helpers lives in a venv at `/opt/cyberdeck/venv`
 (Bookworm is externally-managed, so a venv is required — not system pip).
+
+## Privacy kill switches — `deck-killswitch`
+
+Three toggles (WIFI / BT / USB) on the printed switch module, read on GPIO6 /
+GPIO12 / GPIO13. The switch always wins: OFF blocks Wi-Fi or Bluetooth with
+`rfkill`, or refuses new USB devices, and is re-applied every 5 s and at boot
+before networking starts. A broken wire reads as OFF. Installed by
+`setup-upgrades.sh` but **not enabled** until you've wired it:
+
+```bash
+deck-killswitch status
+sudo deck-killswitch enable
+```
+
+Full build, wiring and the optional true-power-cut setup: `../../docs/KILL-SWITCHES.md`.

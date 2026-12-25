@@ -34,13 +34,14 @@ cyberdeck/
 │   ├── theme/       # prompt, banner, fastfetch, tmux, desktop icons/wallpaper
 │   ├── ai/          # opt-in: Claude Code + Ollama (memory-tuned) + earlyoom
 │   ├── extras/      # opt-in: deck-mode, deck-vault (LUKS), deck-check, deck-ide, conky, SDR, Moonlight
-│   ├── upgrades/    # opt-in: DECK assistant, USB HID, NAS, RFID, LoRa, scroll-handle, comms
+│   ├── upgrades/    # opt-in: DECK assistant, USB HID, NAS, RFID, LoRa, scroll-handle, comms, kill switches
 │   └── image/       # bootable-image pipeline + CAD measurement scripts
-├── hardware-custom/ # our parts (raised GFPIO lid, comms module) — upstream stays pristine
+├── hardware-custom/ # our parts (raised GFPIO lid, comms module, switch module) — upstream stays pristine
 ├── apps/            # your programs + programming utilities for the deck — see apps/README.md
 │   │                #   grimoire (offline search+RAG), deck-gpio (HW prototyper), deck-* tools
 ├── docs/            # BUILD-GUIDE.pdf — illustrated 11-step assembly + commissioning guide
-│                    #   GETTING-STARTED.md (start here), PINOUT.md, POWER.md, PRINTING-A1.md
+│                    #   GETTING-STARTED.md (start here), PINOUT.md, POWER.md, PRINTING-A1.md,
+│                    #   KILL-SWITCHES.md (Wi-Fi / BT / USB privacy switches)
 ├── SIZING.md        # measured dimensions of every module (via FreeCADCmd)
 ├── BOM.md           # priced bill of materials with best-part picks
 ├── SHOPPING.md      # checkbox price checklists: Amazon (USD) + Shopee/Lazada (THB)

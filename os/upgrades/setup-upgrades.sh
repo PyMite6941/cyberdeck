@@ -12,6 +12,7 @@
 #   5. LoRa radio helper                 (deck-lora, SX127x over SPI, AS923)
 #   6. Scroll-handle input daemon        (deck-scroll, rotary encoder)
 #   7. Biometric fingerprint scanner     (deck-biometric, GT-521F32/R307 UART)
+#   8. Privacy kill switches             (deck-killswitch, Wi-Fi/BT/USB toggles)
 # Idempotent — safe to re-run.
 set -euo pipefail
 
@@ -112,12 +113,24 @@ chown -R "$DECK_USER:$DECK_USER" "$DECK_HOME/.config/systemd/user"
 loginctl enable-linger "$DECK_USER" 2>/dev/null || true
 
 echo "==> [7/7] Biometric fingerprint scanner (deck-biometric)"
-BIOMETRIC_DIR="$(dirname "$SCRIPT_DIR")/biometrics"
+BIOMETRIC_DIR="$SCRIPT_DIR/biometrics"   # lives inside upgrades/
 if [[ -f "$BIOMETRIC_DIR/setup-biometrics.sh" ]]; then
     bash "$BIOMETRIC_DIR/setup-biometrics.sh"
 else
     echo "  ⚠ biometrics module not found — skipping"
 fi
+
+echo "==> [8/8] Privacy kill switches (deck-killswitch)"
+# Wi-Fi / Bluetooth / USB-lock toggles on GPIO6/12/13 — see docs/KILL-SWITCHES.md.
+# Installed but NOT enabled: with no switches wired, an enabled service would
+# read every switch as OFF and turn Wi-Fi off (it fails closed on purpose).
+apt-get install -y --no-install-recommends python3-gpiozero rfkill
+inst deck-killswitch
+install -m 644 "$SCRIPT_DIR/deck-killswitch.service" /etc/systemd/system/deck-killswitch.service
+systemctl daemon-reload
+mkdir -p /opt/cyberdeck/docs
+REPO_DOCS="$(dirname "$(dirname "$SCRIPT_DIR")")/docs"
+[[ -f "$REPO_DOCS/KILL-SWITCHES.md" ]] && install -m 644 "$REPO_DOCS/KILL-SWITCHES.md" /opt/cyberdeck/docs/
 
 echo
 echo "Done. Live now (software):"
@@ -129,4 +142,5 @@ echo "  PN532 NFC (I2C):   deck-rfid read"
 echo "  LoRa SX127x (SPI): deck-lora recv     # 923 MHz, AS923 / Thailand"
 echo "  Scroll handle:     systemctl --user enable --now deck-scroll"
 echo "  Fingerprint scanner: deck-biometric enroll my-finger && deck-biometric verify"
+echo "  Kill switches:     deck-killswitch status   then: sudo deck-killswitch enable"
 echo "  NOTE: log out + back in (or reboot) for the 'input' and 'dialout' groups to take effect"
