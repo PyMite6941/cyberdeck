@@ -1,0 +1,20 @@
+[Unit]
+Description=DFCD privacy switches (Wi-Fi / Bluetooth / USB lock)
+Documentation=file:///opt/cyberdeck/docs/KILL-SWITCHES.md
+# Run after systemd restores the saved rfkill state, so the physical switch
+# wins, and before networking and Bluetooth start, so an OFF radio never
+# comes up even for a moment.
+After=systemd-rfkill.service
+Before=network-pre.target bluetooth.service NetworkManager.service wpa_supplicant.service
+Wants=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/deck-killswitch watch
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

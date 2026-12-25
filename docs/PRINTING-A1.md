@@ -24,6 +24,7 @@ No part needs to be split.
 | Left side / Picatinny clamps | 8 | 47 | 27 |
 | hardware-custom / Screen frame (LED frame + raised GPIO lid) | 2 | 215 | 95 |
 | hardware-custom / Comms module | 2 | 82 | 50 |
+| hardware-custom / Switch module (privacy switches) | 2 | 74 | 38 |
 
 "Solid volume" is the part as if printed 100% solid: **~1,550 cm³ total**. With
 3 walls and 20% infill a part uses roughly half of that, so the whole deck is
@@ -89,6 +90,7 @@ Print in the order you'll assemble, so you can test-fit as you go:
 3. **Screen** (bases, frames, buttons, vents, antenna release).
 4. **Battery module** — fit an NP-F pack before printing the rest.
 5. **Trackball, scroll, external-connector modules.**
-6. **Dragchain** (10–14 segments + 2 ends) and the **comms module**.
+6. **Dragchain** (10–14 segments + 2 ends), the **comms module** and the
+   **switch module** (print the lid labels-up; fill the engraving with paint).
 
 At typical A1 speeds the full set is roughly 50–70 hours of printing.
