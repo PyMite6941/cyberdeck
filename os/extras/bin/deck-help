@@ -85,7 +85,8 @@ show_network() {
 show_radio() {
     section "Radio"
     cmd "deck-rfid" "NFC/RFID reader (PN532)"         "deck-rfid read|status"
-    cmd "deck-lora" "LoRa radio (SX127x, 923 MHz)"    "deck-lora send|recv|status"
+    cmd "deck-lora" "LoRa radio (SX127x, 923 MHz)"    "deck-lora send|recv"
+    cmd "deck-killswitch" "Wi-Fi/BT/USB privacy switches" "deck-killswitch status|enable|disable"
 }
 
 show_ai() {
