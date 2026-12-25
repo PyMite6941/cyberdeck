@@ -68,6 +68,14 @@ The Pi bay takes an 85 × 56 mm board on the Pi's 58 × 49 mm hole pattern.
 | Micro-HDMI 90° ribbon + 50 cm HDMI ribbon kit | 1 | ~$8 |
 | 8 mm steel rods + bearings (screen slide), M3 hardware, springs, wire | — | ~$25 |
 
+## Add-on modules (optional — see `docs/ADD-ONS.md`)
+
+| Role | Best pick | Why | Est. price |
+|---|---|---|---|
+| Trackball electronics | **Raspberry Pi Pico + PMW3360 breakout (with lens)** + 4 buttons | Replaces the discontinued Marble PCB; firmware in `os/upgrades/trackball-module/` | ~$15–35 |
+| Wired network | **USB 3.0 gigabit adapter, Realtek RTL8153** | Second RJ45; in-kernel `r8152` driver | ~$8–12 |
+| Monitor-mode Wi-Fi | **MediaTek MT7612U adapter** (ALFA AWUS036ACM / Panda PAU0D) | In-kernel `mt76`; monitor mode + injection; avoid MT7921AU / RTL8812AU on Pi OS | ~$35–50 |
+
 ## AI add-on (optional — for Claude Code + local LLMs, see `os/ai/`)
 
 | Role | Best pick | Why | Est. price |

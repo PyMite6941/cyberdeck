@@ -117,6 +117,9 @@ markup.*
 - [ ] Inline blade fuse holder + 5 A / 7.5 A fuse (battery +) — ~฿40–80
 - [ ] 18 AWG silicone wire, red + black, 1 m each (5 V run) — ~฿60–100
 - [ ] RTL-SDR V4 + antenna kit — ~฿1,200–1,600 *(optional; generic RTL2832U ~฿500 works for FM but is worse on AM)*
+- [ ] PMW3360 sensor breakout with lens + 40 mm ball — ~฿400–1,100 *(optional, DIY trackball replacing the Marble; Pico from this list)*
+- [ ] USB 3.0 gigabit Ethernet adapter (RTL8153) — ~฿250–400 *(optional, net module)*
+- [ ] MT7612U Wi-Fi adapter (ALFA AWUS036ACM / Panda PAU0D) + RP-SMA pigtail — ~฿1,350–2,050 *(optional, net module)*
 - [ ] PN532 NFC/RFID module (I2C) — ~฿180–250 *(optional, deck-rfid or comms module)*
 - [ ] LoRa module **AS923 / 920–925 MHz** (RFM95W-class) — ~฿430–600 *(optional, deck-lora or comms module; AS923 = legal band in Thailand — confirm freq with seller)*
 - [ ] Raspberry Pi Pico (RP2040) — ~฿70–120 *(optional, comms-module USB bridge)*
