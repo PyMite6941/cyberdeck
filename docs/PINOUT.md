@@ -19,11 +19,14 @@ and `deck-gpio` on 2026-12-24.
 | GPIO3 | 5 | I2C SCL — PN532 (direct) + DS3231 RTC (Pi 4) | **Not** the shutdown button any more (see below) |
 | GPIO4 | 7 | Joy-IT PiEnergy Mini signal line (only if you fit that board) | Free if you use the 5 A buck from `docs/POWER.md` |
 | GPIO5 | 29 | Screen button 3 (DECKBTN3, F3) | **Moved from GPIO25** |
+| GPIO6 | 31 | WIFI kill switch | `deck-killswitch`, see `docs/KILL-SWITCHES.md` |
 | GPIO7 | 26 | LoRa CS (SPI0 CE1) — direct | |
 | GPIO8 | 24 | SPI0 CE0 — reserved by `dtparam=spi=on` | Leave unused |
 | GPIO9 | 21 | LoRa MISO — direct | |
 | GPIO10 | 19 | LoRa MOSI — direct | |
 | GPIO11 | 23 | LoRa SCK — direct | |
+| GPIO12 | 32 | BT kill switch | `deck-killswitch` |
+| GPIO13 | 33 | USB-lock switch | `deck-killswitch` |
 | GPIO14 | 8 | UART TX → fingerprint scanner RX | |
 | GPIO15 | 10 | UART RX ← fingerprint scanner TX | |
 | GPIO17 | 11 | Scroll encoder A | |
@@ -38,8 +41,8 @@ and `deck-gpio` on 2026-12-24.
 | — | 2, 4 | 5 V in from the power stage | See `docs/POWER.md` |
 | — | 6, 9, 14, 20, 25, 30, 34, 39 | GND | |
 
-**Still free:** GPIO6, 12, 13, 16, 18, 19, 20 (18–21 are the I2S audio pins if you
-ever add a DAC; then move the Pi 4 shutdown button to GPIO6).
+**Still free:** GPIO16, 18, 19, 20 (18–21 are the I2S audio pins if you ever add
+a DAC; then move the Pi 4 shutdown button to GPIO16).
 
 ## What was wrong before (fixed 2026-12-24)
 
@@ -69,4 +72,5 @@ sudo i2cdetect -y 1        # expect 24 (PN532) and 68 (DS3231, Pi 4)
 deck-rfid                  # tap a card -> UID
 deck-lora recv 10          # radio answers = SPI + reset wiring is good
 sudo evtest                # pick the gpio-keys device, press F1/F2/F3
+deck-killswitch status     # flick WIFI / BT / USB, each line should change
 ```

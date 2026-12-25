@@ -19,6 +19,7 @@ set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo ./setup-biometrics.sh" >&2; exit 1; }
 DECK_USER="${SUDO_USER:-$(getent passwd 1000 | cut -d: -f1)}"
 DECK_USER="${DECK_USER:-pi}"
+DECK_HOME="$(getent passwd "$DECK_USER" | cut -d: -f6)"   # was unset -> set -u abort
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN=/usr/local/bin
 BIOMETRIC_DIR="$DECK_HOME/.deck-biometric"

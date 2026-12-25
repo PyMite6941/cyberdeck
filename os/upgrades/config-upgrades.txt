@@ -15,6 +15,9 @@
 # Easier: the comms module (os/upgrades/comms-module/) uses no Pi GPIO at all.
 #dtparam=spi=on
 
+# Privacy kill switches (deck-killswitch) need no overlay: GPIO6 = WIFI,
+# GPIO12 = BT, GPIO13 = USB lock, each switching to GND. docs/KILL-SWITCHES.md
+
 # Biometric fingerprint scanner — GT-521F32 / R307 / R503 (UART).
 # Wiring: VCC→3.3V, GND→GND, TX→GPIO15(RX), RX→GPIO14(TX)
 #enable_uart=1
