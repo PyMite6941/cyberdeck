@@ -47,6 +47,14 @@ The Pi bay takes an 85 × 56 mm board on the Pi's 58 × 49 mm hole pattern.
 | USB bridge | **Raspberry Pi Pico (RP2040)** | comms-module USB bridge | ~$4 |
 | Antenna | **SMA pigtail + 915/923 MHz whip** | comms-module LoRa | ~$3 |
 
+## Privacy switches (optional — see `docs/KILL-SWITCHES.md`)
+
+| Role | Best pick | Why | Est. price |
+|---|---|---|---|
+| Wi-Fi / BT / USB switches | **3 × MTS-102 mini toggles** (6 mm, SPDT ON-ON) in the printed switch module | Lever position you can see and feel; `deck-killswitch` makes the switch win over software | ~$3 |
+| Link to the Pi | One **4-pin 0B** pair (from the connector set below) | Same self-locking plug as the other rail modules | — |
+| True power cut (Level 2) | USB Wi-Fi dongle (MT7601U/MT7612U) + USB BT dongle (RTL8761B) | Onboard Pi radio can't be power-cut; dongles can, through the switch | ~$8–15 |
+
 ## Connectors & small parts (mostly AliExpress)
 
 | Item | Qty | Est. price |
