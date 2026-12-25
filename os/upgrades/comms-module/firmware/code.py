@@ -23,6 +23,10 @@ import digitalio
 import usb_cdc
 
 LORA_FREQ = 923.0   # AS923 / Thailand — match the module you bought
+# Transmit power in dBm. Thailand (NBTC TS 1033-2560): non-RFID gear in
+# 920-925 MHz up to 50 mW EIRP goes the light SDoC route; above that needs a
+# Class A approval. 14 dBm (25 mW) + a ~2 dBi whip stays under 50 mW EIRP.
+LORA_TX_POWER = 14
 
 serial = usb_cdc.data
 
@@ -43,7 +47,7 @@ try:
     _cs = digitalio.DigitalInOut(board.GP17)
     _rst = digitalio.DigitalInOut(board.GP20)
     rfm = adafruit_rfm9x.RFM9x(spi, _cs, _rst, LORA_FREQ)
-    rfm.tx_power = 20
+    rfm.tx_power = LORA_TX_POWER
 except Exception:
     rfm = None
 
