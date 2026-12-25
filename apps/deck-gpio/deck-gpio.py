@@ -137,16 +137,18 @@ TEMPLATES: dict[str, Device] = {
             chan = AnalogIn(mcp, ch)
             print(f"CH{ch}: {chan.value:5d}  {chan.voltage:.3f} V")
     """)),
-    "rfm9x": Device("spi", "cs0", "rfm9x", textwrap.dedent("""\
+    "rfm9x": Device("spi", "cs1", "rfm9x", textwrap.dedent("""\
         import board
         import busio
         import digitalio
         import adafruit_rfm9x
 
         spi = busio.SPI(board.SCK, board.MOSI, board.MISO)
-        cs = digitalio.DigitalInOut(board.D25)
-        rst = digitalio.DigitalInOut(board.D17)
-        rfm = adafruit_rfm9x.RFM9x(spi, cs, rst, 923.0)
+        # Same pins as deck-lora (docs/PINOUT.md): CS=CE1/GPIO7, RST=GPIO25.
+        # (The old D25/D17 example collided with the scroll encoder on GPIO17.)
+        cs = digitalio.DigitalInOut(board.CE1)
+        rst = digitalio.DigitalInOut(board.D25)
+        rfm = adafruit_rfm9x.RFM9x(spi, cs, rst, 923.0)  # AS923 / Thailand
         print(f"RFM9x: RSSI = {rfm.last_rssi} dBm")
         rfm.send(b"deck-gpio ping")
         print("RFM9x: packet sent")

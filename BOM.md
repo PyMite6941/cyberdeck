@@ -10,9 +10,21 @@ by the DRAM shortage — see notes). Upstream links for every item are in
 |---|---|---|---|
 | Compute | **Raspberry Pi 5 8GB** | FreeCAD wants RAM + the Pi 5's faster single-core; deck chassis fits it natively | ~$120–168 (shortage pricing; MSRP was $80) |
 | Compute (budget) | Raspberry Pi 4B 4GB | Same footprint/mounts; our OS layer fully supports it (zram makes FreeCAD viable); rear port cutouts differ slightly | ~$55–65 |
-| Power management | **Joy-IT power supply module** (per upstream BOM) | Takes the battery's 7.2 V, gives clean 5.1 V/5 A, safe shutdown button support | ~$30–40 |
+| Power (Pi 5) | **5 A step-down regulator, ≥5.5 V input** (e.g. Pololu D36V50F5) | The upstream Joy-IT PiEnergy Mini is **3 A max** (Joy-IT spec) — not enough for Pi 5 + screen + keyboard under load. Full budget in `docs/POWER.md` | ~$45 |
+| Power (Pi 4B) | **Joy-IT PiEnergy Mini** (upstream part, RB-PE01) | 6–36 V in, 5.1 V / 3 A out, on/off button, uses GPIO4 — enough for a Pi 4B deck | ~$30–40 |
 | Cooling | **Joy-IT aluminium armor case / official active cooler** | The chassis is vented for it; Pi 5 throttles at 85 °C without it under FreeCAD load | ~$15–25 |
 | Storage | SanDisk Extreme 64 GB microSD (A2) | A2 random-IO rating matters for desktop use; 64 GB leaves room for CAD files | ~$12 |
+
+## Other Pi-sized boards (checked 2026-12-24)
+
+The Pi bay takes an 85 × 56 mm board on the Pi's 58 × 49 mm hole pattern.
+
+| Board | Size | vs Pi 5 | Verdict |
+|---|---|---|---|
+| **Raspberry Pi 5 8GB** | 85 × 56 | — | **Pick.** Cheapest Thai price found ฿4,601 (ArtronShop); everything in `os/` targets it |
+| Raspberry Pi 4B 4GB | 85 × 56 | ~2–3× slower CPU | Budget pick (RS Thailand ฿2,952, recheck); runs on the 3 A PiEnergy Mini |
+| Radxa ROCK 5C (RK3588S2, up to 32 GB) | 86 × 56 | Faster CPU + GPU, 6 TOPS NPU | Fits physically, but runs Radxa Debian/Armbian, not Raspberry Pi OS: the `config.txt` overlays, `rpi-eeprom` settings and parts of `os/` stop working. No Thai stock found. Not worth it for this deck |
+| Orange Pi 5 / 5 Plus | 100 × 62 / 100 × 75 | Faster | Doesn't fit the Pi bay without redesigning the mount |
 
 ## Interface hardware
 
@@ -20,7 +32,7 @@ by the DRAM shortage — see notes). Upstream links for every item are in
 |---|---|---|---|
 | Screen | **10.1″ IPS touch LCD, 1280×800, HDMI + USB touch** (AliExpress, per BOM) | The 335 mm screen bay is built around exactly this panel size; USB-HID touch needs no driver | ~$60–75 |
 | Keyboard | **NOS C-450 Mini Pro RGB** (or any 60–65% mech ≤ 310 mm wide) | Keyboard bay maxes out at ~315 mm — a TKL won't fit despite the upstream BOM naming one | ~$45–60 |
-| Trackball | **Used Logitech Trackman Marble** (donor for PCB + 40 mm ball) | Trackball module is dimensioned for this exact PCB; author plans custom electronics later | ~$20–35 used |
+| Trackball | **Used Logitech Trackman Marble** (donor for PCB + 40 mm ball) | Trackball module is dimensioned for this exact PCB; author plans custom electronics later. **Discontinued by Logitech** — buy used | ~$20–35 used |
 | Scroll handle | **EC11 rotary encoder with push-click** | Standard part, fits the encoder mount; wired to GPIO (see `os/image/config-additions.txt`) | ~$2–3 |
 | Battery | **Neewer/Powerextra NP-F970 10050 mAh** (USB-C versions exist) | Battery module is moulded for NP-F; brand-name Jupio Ultra C is ~$155 — the ~$40 clones are the value pick; get 2 for hot-swap | ~$40–60 (×2 ≈ $90) |
 | Microphone | **USB mini/lavalier mic, class-compliant** | `apps/deck-whisper` records via PyAudio — needs a USB audio-input device, the deck has no built-in mic | ~$10–15 |

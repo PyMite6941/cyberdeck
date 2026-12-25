@@ -2,6 +2,45 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-24 - Claude (working-device pass: power, pins, Thai prices, A1 printing)
+
+Matt asked to get the deck set up as a working device, with a BOM. Review found
+three things that would have stopped a real build, plus missing docs.
+
+- **Power (`docs/POWER.md`, new):** the upstream Joy-IT PiEnergy Mini is rated
+  **3 A** (Joy-IT spec), not 5 A as `BOM.md` said. A Pi 5 + 10.1in screen + RGB
+  keyboard draws ~15-18 W under load (3-3.6 A). Pi 5 builds now use a 5 A buck
+  that runs from >=5.5 V (Pololu D36V50F5 class) plus `usb_max_current_enable=1`
+  and `PSU_MAX_CURRENT=5000`; Pi 4B builds keep the PiEnergy Mini. Warns against
+  XL4015 boards (need >=8 V in; an NP-F pack is ~6 V empty). Runtime figures
+  corrected for clone packs (~55 Wh real).
+- **GPIO clashes fixed (`docs/PINOUT.md`, new):** screen button 3 and the LoRa
+  reset were both on GPIO25 -> button 3 moved to **GPIO5**. The `gpio-shutdown`
+  overlay sat on GPIO3 = I2C SCL (PN532, DS3231) -> Pi 5 uses the J2 power-button
+  pads, Pi 4 uses **GPIO21**. `deck-gpio`'s RFM9x example used GPIO17 (the
+  encoder) -> now CE1 + GPIO25 like `deck-lora`. Files: `os/image/config-additions.txt`,
+  `os/upgrades/config-upgrades.txt`, `apps/deck-gpio/deck-gpio.py`, build guide.
+- **LoRa power:** `deck-lora` and the comms-module firmware defaulted to 20 dBm
+  (100 mW). Thailand's light-approval route for non-RFID 920-925 MHz gear is
+  <=50 mW EIRP (NBTC TS 1033-2560), so the default is now **14 dBm**;
+  `DECK_LORA_POWER` / `LORA_TX_POWER` override it.
+- **Thai prices (`SHOPPING.md`):** new "Checked Thai prices - 2026-12-24" table
+  read from ArtronShop, Cybertice, Arduitronics, RS Thailand and Pololu. Pi 5 8GB
+  cheapest at ArtronShop THB 4,601 (stock unconfirmed); Cybertice THB 8,420. Notes
+  that the Logitech Trackman Marble is discontinued (buy used) and that no AS923
+  LoRa module or NP-F970 was found in a Thai shop that day. Cytron Thailand
+  couldn't be read (human check). Power-stage lines and fuse/18 AWG wire added.
+- **Other boards (`BOM.md`):** Pi 5 vs Pi 4B vs Radxa ROCK 5C vs Orange Pi 5 -
+  ROCK 5C fits the bay but drops Raspberry Pi OS, so the `os/` layer breaks.
+- **Printing (`docs/PRINTING-A1.md`, new):** measured all 86 `.3mf` parts -
+  largest 214.7 mm, all fit the A1's 256 mm bed; ~1,550 cm3 solid ~ 0.9 kg at
+  normal settings; PETG for load-bearing parts (Bangkok heat), A1 settings,
+  inserts, print order.
+- **`docs/GETTING-STARTED.md` (new):** buy -> print -> bench test -> install ->
+  wire -> radios -> assemble, linking the docs above. README points to it.
+- **`docs/BUILD-GUIDE.html` / `.pdf`:** power step, GPIO step, figures 4-5 and the
+  commissioning runtime target updated to match; PDF regenerated.
+
 ## 2026-07-02 — Claude (generalized vendor-app auto-update into pps/_vendor_launcher.sh)
 
 Extracted the clone/fetch/summarize/prompt logic just built for

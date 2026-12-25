@@ -125,10 +125,10 @@ at the pivot.</p>
 <!-- ==================== STEP 4 ==================== -->
 <div class="step">
 <h2>Step 4 — Screen carriage, panel, and compute installation</h2>
-<p class="tools">10.1″ panel • Pi (4B/5) + active cooler • Joy-IT power board • micro-HDMI ribbon</p>
+<p class="tools">10.1″ panel • Pi (4B/5) + active cooler • power stage (5 A buck for Pi 5, PiEnergy Mini for Pi 4B) • micro-HDMI ribbon</p>
 <p>Assemble the screen frame halves around the 10.1″ panel with its driver PCB, add the screen vents and base;
 mount the antenna and its release. The Pi rides behind the panel under the GFPIO lid — install the active cooler
-first, then fasten the Pi, then the power-management board. Route the micro-HDMI 90° ribbon from the Pi to the
+first, then fasten the Pi, then the power stage. Route the micro-HDMI 90° ribbon from the Pi to the
 panel driver and the USB lead for touch; dress both with strain relief at the first anchor point, since these
 flex with every slide cycle. <span class="warn">The HDMI ribbon's minimum bend radius (~8 mm) is the governing
 constraint on routing — a sharper fold will fracture conductors intermittently, which presents later as
@@ -157,36 +157,41 @@ header is where a DS3231 RTC or an IDC breakout lives.</p>
 <!-- ==================== STEP 5 ==================== -->
 <div class="step">
 <h2>Step 5 — Power chain: battery module → regulation → Pi</h2>
-<p class="tools">NP-F970 • pogo pins • 2B connector • Joy-IT board • multimeter</p>
+<p class="tools">NP-F970 • pogo pins • 2B connector • inline fuse • 5 A buck (Pi 5) or PiEnergy Mini (Pi 4B) • 18 AWG wire • multimeter</p>
 <p>Assemble the battery module: receiver plate, contact holder with the two pogo pins, release latch, casing.
 The pogo pins are the only battery interface — set their preload so the NP-F lands with firm, wiping contact.
-Wire pogo (+/−) through the 2B self-locking connector into the chassis, then to the Joy-IT board's input.
-The board takes the pack's nominal 7.2 V (8.4 V fresh, ~6.0 V depleted) and regulates to 5.1 V for the Pi.
+Wire pogo (+/−) through the 2B self-locking connector and an inline 5–7.5 A fuse into the chassis, then to the
+power stage. It takes the pack's nominal 7.2 V (8.4 V fresh, ~6.0 V depleted) and regulates to 5 V for the Pi.
+<strong>Pi 5: use a 5 A buck that runs from ≥5.5 V</strong> (e.g. Pololu D36V50F5) — the upstream Joy-IT PiEnergy Mini
+is rated 3 A, which a Pi 5 plus screen and keyboard exceed under load; feed the 5 V header pins with short 18 AWG
+leads and set <code>usb_max_current_enable=1</code>. <strong>Pi 4B:</strong> the PiEnergy Mini is enough. Details:
+<code>docs/POWER.md</code>.
 <span class="warn">Verify polarity at the 2B connector with a meter before first connection — the pogo pad
-layout is mirror-symmetric, and a reversed pack survives nothing downstream.</span> Budget: Pi 5 under FreeCAD
-or sustained inference draws ~10–12 W; a 74 Wh NP-F970 yields ~5–6 h of real work.</p>
+layout is mirror-symmetric, and a reversed pack survives nothing downstream.</span> Budget: the whole deck draws ~9 W
+typical and ~15–18 W under FreeCAD or local LLMs; a clone NP-F970 (~55 Wh real) gives ~3–5.5 h.</p>
 <figure>
 <svg width="680" height="150" viewBox="0 0 680 150">
   <rect x="30" y="45" width="120" height="60" fill="#e8f4e8" stroke="#1a7a2e" stroke-width="2"/>
   <text x="90" y="72" text-anchor="middle" class="small-label">NP-F970</text>
-  <text x="90" y="88" text-anchor="middle" class="tiny-label">7.2 V / 74 Wh</text>
+  <text x="90" y="88" text-anchor="middle" class="tiny-label">7.2 V · ~55 Wh</text>
   <circle cx="165" cy="65" r="5" fill="#c77b00"/><circle cx="165" cy="85" r="5" fill="#c77b00"/>
   <text x="165" y="115" text-anchor="middle" class="tiny-label">pogo ×2</text>
   <rect x="205" y="55" width="80" height="40" fill="#fdf3e4" stroke="#c77b00"/>
   <text x="245" y="79" text-anchor="middle" class="tiny-label">2B connector</text>
   <rect x="330" y="45" width="140" height="60" fill="#dff0df" stroke="#1a7a2e" stroke-width="2"/>
-  <text x="400" y="72" text-anchor="middle" class="small-label">Joy-IT PSU board</text>
-  <text x="400" y="88" text-anchor="middle" class="tiny-label">buck → 5.1 V / 5 A + soft-off</text>
+  <text x="400" y="72" text-anchor="middle" class="small-label">fuse + buck</text>
+  <text x="400" y="88" text-anchor="middle" class="tiny-label">5 V · 5 A or 3 A</text>
   <rect x="515" y="45" width="120" height="60" fill="#bfe3bf" stroke="#1a7a2e" stroke-width="2"/>
   <text x="575" y="72" text-anchor="middle" class="small-label">Raspberry Pi</text>
-  <text x="575" y="88" text-anchor="middle" class="tiny-label">~10–12 W loaded</text>
+  <text x="575" y="88" text-anchor="middle" class="tiny-label">deck 9–18 W</text>
   <line x1="170" y1="75" x2="205" y2="75" stroke="#333" stroke-width="2"/>
   <line x1="285" y1="75" x2="330" y2="75" stroke="#333" stroke-width="2"/>
   <line x1="470" y1="75" x2="515" y2="75" stroke="#333" stroke-width="2"/>
 </svg>
 <figcaption>Fig. 4 — Power chain. Regulation happens in the chassis, not in the battery module.</figcaption>
 </figure>
-<p><strong>Check:</strong> 5.06–5.2 V at the Pi input under load; latch retains the pack against a firm tug.</p>
+<p><strong>Check:</strong> set the buck output before connecting the Pi (5.0–5.2 V); ≥4.95 V at the Pi under load;
+<code>vcgencmd get_throttled</code> reads <code>0x0</code> after an hour; latch retains the pack against a firm tug.</p>
 </div>
 
 <!-- ==================== STEP 6 ==================== -->
@@ -195,7 +200,7 @@ or sustained inference draws ~10–12 W; a 74 Wh NP-F970 yields ~5–6 h of real
 <p class="tools">EC11 encoder • 16 mm switches ×3 • 3 mm LED + 330 Ω • DS3231 (Pi 4) or J5 battery (Pi 5)</p>
 <p>All panel controls terminate on the 40-pin header. Suggested map (BCM numbering, matching the shipped
 <code>config.txt</code> overlays — change either side consistently): encoder A→GPIO17, B→GPIO27, push→GPIO22;
-the three screen-side buttons → GPIO23/24/25, all switching to ground with internal pull-ups (no external
+the three screen-side buttons → GPIO23/24/5 (GPIO25 is reserved for the LoRa reset), all switching to ground with internal pull-ups (no external
 resistors needed). Status LED: it press-fits into the 3 mm hole in the custom
 <code>Right screen frame with LED</code> part — sited in the solid web <em>between the bottom and middle front
 buttons</em> (X275.5, Z−35.6 in the model), so the indicator sits right in the control column. Anode to GPIO26
@@ -213,7 +218,7 @@ fast and the pair is susceptible to crosstalk from the adjacent HDMI ribbon.</p>
   <text x="408" y="70" class="tiny-label">GPIO 17 / 27 / 22</text>
   <text x="220" y="105" text-anchor="end" class="small-label">buttons ×3 → GND</text>
   <line x1="225" y1="101" x2="280" y2="101" stroke="#333" stroke-width="1.5"/>
-  <text x="408" y="105" class="tiny-label">GPIO 23 / 24 / 25 (pull-up)</text>
+  <text x="408" y="105" class="tiny-label">GPIO 23 / 24 / 5 (pull-up)</text>
   <text x="220" y="140" text-anchor="end" class="small-label">LED + 330 Ω → GND</text>
   <line x1="225" y1="136" x2="280" y2="136" stroke="#333" stroke-width="1.5"/>
   <text x="408" y="140" class="tiny-label">GPIO 26 (gpio-led)</text>
@@ -222,9 +227,9 @@ fast and the pair is susceptible to crosstalk from the adjacent HDMI ribbon.</p>
   <text x="408" y="175" class="tiny-label">pins 1–9: 3V3 SDA SCL GND</text>
   <text x="220" y="208" text-anchor="end" class="small-label">soft shutdown</text>
   <line x1="225" y1="204" x2="280" y2="204" stroke="#333" stroke-width="1.5"/>
-  <text x="408" y="208" class="tiny-label">GPIO 3 (gpio-shutdown)</text>
+  <text x="408" y="208" class="tiny-label">Pi 5: J2 pads · Pi 4: GPIO 21</text>
 </svg>
-<figcaption>Fig. 5 — GPIO allocation. Every line ships pre-configured (commented) in the CYBERDECK-CONFIG block.</figcaption>
+<figcaption>Fig. 5 — GPIO allocation. Every line ships pre-configured (commented) in the CYBERDECK-CONFIG block. Full map with radios and scanner: <code>docs/PINOUT.md</code>.</figcaption>
 </figure>
 <p><strong>Check:</strong> after enabling overlays — <code>evtest</code> shows encoder REL events and button keys;
 <code>ls /sys/class/leds/deckstatus</code> exists; <code>timedatectl</code> reports RTC time.</p>
@@ -387,7 +392,7 @@ OpenGL renderer (not <code>llvmpipe</code>) and no FAILs; FreeCAD launches.</p>
 <tr><td>GPU / render</td><td><code>deck-check</code> GPU line (or <code>glxinfo -B</code>)</td><td>renderer is <code>V3D</code>/hardware GL, <em>not</em> <code>llvmpipe</code> software</td></tr>
 <tr><td>Firewall</td><td><code>sudo ufw status verbose</code></td><td>default deny incoming; SSH/Samba/Moonlight allowed from LAN only</td></tr>
 <tr><td>Thermals</td><td><code>stress-ng --cpu 4</code> 10 min in the closed chassis</td><td><code>temp</code> &lt; 80 °C, no throttle flag in <code>vcgencmd get_throttled</code></td></tr>
-<tr><td>Power</td><td>Full FreeCAD session on battery</td><td>≥ 4 h runtime, clean soft-off from the power switch</td></tr>
+<tr><td>Power</td><td>Full FreeCAD session on battery</td><td>≥ 3 h runtime, <code>get_throttled</code> = 0x0, clean soft-off from the power button</td></tr>
 <tr><td>Slide</td><td>100 open/close cycles</td><td>display + touch + USB stable throughout</td></tr>
 <tr><td>Inputs</td><td><code>evtest</code> per device</td><td>encoder, buttons, trackball, keyboard all enumerate and report</td></tr>
 <tr><td>Scroll handle</td><td><code>systemctl --user start deck-scroll</code>, turn the encoder</td><td>zooms in FreeCAD when focused; changes volume otherwise</td></tr>
