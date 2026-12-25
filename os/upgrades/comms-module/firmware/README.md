@@ -41,5 +41,8 @@ After copying `boot.py`, fully replug the Pico once so the second USB serial
 
 - `LORA_FREQ` at the top of `code.py` defaults to **923.0 MHz (AS923 /
   Thailand)**. Match it to your module's band.
+- `LORA_TX_POWER` defaults to **14 dBm (25 mW)** so that, with a ~2 dBi whip,
+  the radiated power stays under Thailand's 50 mW EIRP light-approval limit for
+  920–925 MHz. Raise it only if you know the rules for your setup.
 - Pin assignments are in the header comment of `code.py` and mirror
   `../README.md`.
