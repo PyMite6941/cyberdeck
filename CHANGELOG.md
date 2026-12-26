@@ -2,6 +2,29 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-26 - Claude (trackball sensor cradle + camera module)
+
+Matt asked to design the trackball bracket, then to see whether a camera module
+can be added with the ports still working.
+
+- **Trackball sensor cradle (`os/image/make_trackball_cradle.py`, new):** reads
+  the upstream trackball STEP, keeps the Logitech cup's outside shape above the
+  ribs and fills the channel below. Holds the 40 mm ball on three pressed-in
+  3 mm steel balls at the Marble's support points (1 mm clearance elsewhere),
+  holds the PMW3360 breakout from below with two M2 screws, lens 2.4 mm from the
+  ball. Zero overlap with every other module part. Writes `hardware-custom/
+  Trackball module/` (STEP in module coordinates; STL/3MF flat-side down). The
+  sphere cut retries nearby clearances because the CAD kernel returned an empty
+  result for some radii against the cup's own spherical face.
+- **Camera module (`os/upgrades/camera-module/`, new):** USB (UVC) camera board
+  in a 48x48x26 rail pod (`os/image/make_camera_module.py`): body, lid with
+  board posts that put the lens just under the top, and a sliding privacy
+  shutter (pushed in = closed, pulled out 16 mm = open, checked by asserts).
+  Guide has a USB port plan for a fully loaded deck (USB 3 for Ethernet and a
+  powered hub, camera on the hub), the kill-switch interaction, test commands,
+  and the CSI option (Camera Module 3 + Pi 5 22-to-15-pin cable).
+- Trackball README, ADD-ONS, BOM, SHOPPING and PRINTING-A1 updated.
+
 ## 2026-12-25 - Claude (add-on modules: DIY trackball + net module)
 
 Matt asked to look at add-ons such as the original mouse and USB/network
