@@ -26,8 +26,10 @@ No part needs to be split.
 | hardware-custom / Comms module | 2 | 82 | 50 |
 | hardware-custom / Switch module (privacy switches) | 2 | 74 | 38 |
 | hardware-custom / Net module (v0 — measure your adapters first) | 2 | 104 | 59 |
+| hardware-custom / Trackball module (sensor cradle, replaces the Marble cup) | 1 | 52 | 18 |
+| hardware-custom / Camera module (body, lid, shutter) | 3 | 48 | 29 |
 
-"Solid volume" is the part as if printed 100% solid: **~1,550 cm³ total**. With
+"Solid volume" is the part as if printed 100% solid: **~1,600 cm³ total**. With
 3 walls and 20% infill a part uses roughly half of that, so the whole deck is
 about **0.9 kg of filament**. Buy **1.5 kg** to cover supports, the dragchain,
 reprints and test pieces.
