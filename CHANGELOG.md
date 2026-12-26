@@ -2,6 +2,27 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-25 - Claude (add-on modules: DIY trackball + net module)
+
+Matt asked to look at add-ons such as the original mouse and USB/network
+adapters and to get started.
+
+- **`docs/ADD-ONS.md` (new):** catalogue of rail modules (trackball, net, comms,
+  switch, serial console, SDR, GPS, hub) with status and build order, and the
+  rules every module follows (USB only, 30 mm clamp bolts, in-kernel drivers).
+- **DIY trackball (`os/upgrades/trackball-module/`, new):** the Logitech
+  Trackman Marble is discontinued. Pi Pico + PMW3360 sensor + 4 buttons,
+  CircuitPython firmware (`firmware/code.py`) using adafruit_hid and the MIT
+  whimsee/CircuitPython_PMW3360 driver: cursor, left/right/middle, hold-to-
+  scroll, CPI/invert/swap settings. Tested with stubbed board/HID/sensor
+  modules. Sensor carrier for the upstream module is the next step.
+- **Net module (`os/upgrades/net-module/`, new):** RTL8153 gigabit Ethernet
+  (r8152) + MT7612U monitor-mode Wi-Fi (mt76) with RP-SMA antenna; setup and
+  monitor-mode commands; legal note. `os/image/make_net_module.py` (build123d)
+  writes `hardware-custom/Net module/` body 104x56x34 + vented lid, v0 to be
+  measured against real adapters. Both solids valid.
+- BOM, SHOPPING and README link the add-ons.
+
 ## 2026-12-25 - Claude (privacy kill switches + two installer fixes)
 
 Matt asked for hardware switches to turn Wi-Fi, Bluetooth and USB on and off,
