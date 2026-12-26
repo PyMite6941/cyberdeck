@@ -72,8 +72,9 @@ The Pi bay takes an 85 × 56 mm board on the Pi's 58 × 49 mm hole pattern.
 
 | Role | Best pick | Why | Est. price |
 |---|---|---|---|
-| Trackball electronics | **Raspberry Pi Pico + PMW3360 breakout (with lens)** + 4 buttons | Replaces the discontinued Marble PCB; firmware in `os/upgrades/trackball-module/` | ~$15–35 |
+| Trackball electronics | **Raspberry Pi Pico + PMW3360 breakout (with lens)** + 4 buttons + 3 × 3 mm steel balls | Replaces the discontinued Marble PCB; firmware and printed sensor cradle in `os/upgrades/trackball-module/` | ~$15–35 |
 | Wired network | **USB 3.0 gigabit adapter, Realtek RTL8153** | Second RJ45; in-kernel `r8152` driver | ~$8–12 |
+| Camera | **USB (UVC) camera board, 32 × 32 mm, M12 lens** — or Pi Camera Module 3 on the CSI port | Rail pod with privacy shutter; no driver; blocked by the USB kill switch. See `os/upgrades/camera-module/` | ~$10–25 (CM3 from $25 + Pi 5 cable ~$3) |
 | Monitor-mode Wi-Fi | **MediaTek MT7612U adapter** (ALFA AWUS036ACM / Panda PAU0D) | In-kernel `mt76`; monitor mode + injection; avoid MT7921AU / RTL8812AU on Pi OS | ~$35–50 |
 
 ## AI add-on (optional — for Claude Code + local LLMs, see `os/ai/`)
