@@ -8,6 +8,7 @@ building, what each is for, and where it stands. Started 2026-12-25.
 |---|---|---|---|
 | **DIY trackball electronics** | Replaces the discontinued Logitech Trackman Marble: Pi Pico + PMW3360 sensor, shows up as a normal USB mouse | **Started** — firmware done and tested with fake hardware; printed sensor carrier next | `os/upgrades/trackball-module/` |
 | **Net module** | Second wired Ethernet port (RJ45) + a monitor-mode Wi-Fi adapter with an external antenna | **Started** — v0 printable pod + setup guide; measure your adapters before printing | `os/upgrades/net-module/`, `hardware-custom/Net module/` |
+| **Scroll module electronics** | Pi Pico in the left-side scroll handle: zoom, scroll, pan, middle and right click over USB (upstream `scroll.py`) | **Documented** (2026-12-27) from upstream; not built yet | `os/upgrades/scroll-module/`, `hardware/scroll.py` |
 | Comms module | NFC/RFID + LoRa (AS923) through a Pi Pico | Built (design + firmware) | `os/upgrades/comms-module/` |
 | Switch module | Wi-Fi / Bluetooth / USB kill switches | Built (design + software) | `docs/KILL-SWITCHES.md` |
 | Serial console module | USB-to-serial at 3.3 V (routers, dev boards) and RS-232 (switches, old gear) behind panel jacks | Idea — CP2102 or FT232 board + MAX3232 level shifter; upstream suggests a 9-pin RS-232 module | — |

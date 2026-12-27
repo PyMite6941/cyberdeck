@@ -250,6 +250,8 @@ User-requested upgrades — see `upgrades/README.md` for full usage:
 - **`deck-scroll`** — scroll-handle daemon: reads the rotary encoder and maps
   turns to **FreeCAD zoom** when FreeCAD is focused, **system volume** otherwise.
   Runs as a `systemctl --user` service; needs `python3-evdev` + `xdotool`.
+  For an encoder wired to the GPIO header. The detachable scroll module uses
+  a Pico as a USB mouse instead (`upgrades/scroll-module/`).
 - **`deck-comms`** — client for the Pico-bridge comms module (NFC + LoRa
   presented as one USB serial device — see `upgrades/comms-module/`).
 
