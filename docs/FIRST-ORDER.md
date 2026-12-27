@@ -30,13 +30,20 @@ comes from the US, so order those on day one. Everything else is days away.
 
 ### 2. Power (read `docs/POWER.md` once before buying)
 
-- [ ] **Pololu D36V50F5** 5 V 5.5 A buck regulator: US$44.95 on pololu.com, or
-  DigiKey Marketplace Thailand (ships from the US). *Checked* 2026-12-25 (stored
-  copy). Don't swap in a cheap XL4015 board: it needs 8 V in and the battery
-  drops below that.
-- [ ] **NP-F970 battery ×2** (Neewer/Powerextra class): ~฿900–1,400 each. One
-  runs the deck while the other charges.
-- [ ] **NP-F dual charger**: ~฿400–600
+- [ ] **5 V 5 A buck regulator**, pick one (both Pololu, same build quality):
+  - **Pololu D24V50F5**: US$32.95 (*checked* 2026-12-26, stored copy).
+    **Saves about ฿400.** It needs about 6.2 V in at full load, so it stops a
+    little before an NP-F pack is completely flat (the last few percent).
+  - **Pololu D36V50F5**: US$44.95 (*checked* 2026-12-25). Works down to the
+    pack's last drop. Both from pololu.com or DigiKey Marketplace Thailand
+    (ships from the US); shipping wasn't checked.
+  - Don't swap in a cheap XL4015 board: it needs 8 V in and the battery drops
+    below that.
+- [ ] **NP-F970 battery with a USB-C charging port, ×1**: ~฿900–1,400. The
+  upstream build uses this kind (its pack charges from any USB-C charger), so
+  **you don't need an NP-F charger**, and one pack is enough to start. Add a
+  second pack later if you want to swap on the go. Check the listing says
+  "USB-C input" and that it's a 2-cell 7.2 V pack.
 - [ ] **Inline blade fuse holder + 7.5 A fuse**: ~฿40–80
 - [ ] **18 AWG silicone wire**, red + black, 1 m each: ~฿60–100
 - [ ] **Pogo pins ×2** (battery contacts): ~฿60–100
@@ -46,7 +53,8 @@ comes from the US, so order those on day one. Everything else is days away.
 
 ### 3. Screen, keyboard, pointer
 
-- [ ] **10.1" IPS touch screen, 1280 × 800, HDMI + USB touch**: ~฿2,000–2,800.
+- [ ] **10.1" IPS touch screen, 1280 × 800, HDMI + USB touch**: ~฿2,200–2,500
+  for the upstream author's panel (see "Ways it stays cheap" below).
   The screen frame was drawn around this panel. Cybertice's ฿3,450 screen is
   1024 × 600 (*checked* 2026-12-24); buy it only if its outer size is about
   229 × 149 mm.
@@ -67,19 +75,46 @@ comes from the US, so order those on day one. Everything else is days away.
 
 ### 4. Case hardware
 
+The upstream build guide (its GitHub wiki) uses these, so get them with the
+first order:
+
 - [ ] **M2.5 + M3 screws with heat-set inserts** (assortment): ~฿250–400
+- [ ] **M3 × 35 screws ×8** (one per picatinny clamp) and a few **M3 nuts**
+  (screen rod clamps): ~฿40–80
+- [ ] **M6 bolts** for the side rails (the "large M6 screws" in the guide;
+  count the holes on your printed rails): ~฿40–80
+- [ ] **3 short USB-A cables** to wire the three rail plugs to the Pi, plus the
+  cable that powers the screen: ~฿100–200 (or cut up old cables)
+- [ ] **A short M3 screw or threaded rod** for the screen-release pin, and
+  **two springs from ballpoint pens** (screen release and antenna latch): free
 - [ ] **8 mm steel rods ×2 + LM8UU bearings** (screen slide): ~฿250–450
 - [ ] **PETG filament, 1.5 kg**: ~฿500–700
 
 ### Rough total
 
-**About ฿14,000–19,000** for everything above. The two biggest swings are
-the Pi price and the buck regulator's shipping from the US, which wasn't
-checked.
+**About ฿13,000–16,500** for everything above, down from ฿14,000–19,000 on
+the first version of this list. The savings come from buying one USB-C
+battery instead of two plus a charger, the cheaper Pololu regulator if you
+pick it, and the screen and keyboard ranges below. The two biggest swings are
+still the Pi price and the regulator's shipping from the US.
+
+### Ways it stays cheap without getting worse
+
+- **Buy the screen the upstream author used** (link in
+  `hardware/Hardware list.md`, about €59 on AliExpress). It's the exact panel
+  the frame was drawn around, so there's no risk of buying one that doesn't fit.
+- **One battery, no charger.** Covered above.
+- **Used Marble, not new parts**, for the first pointer.
+- **Keep the Pi 5 8GB.** RS listed the 4GB at ฿10,320 (stored copy, Oct 2026),
+  more than the 8GB, so the smaller board saves nothing right now. A Pi 4B
+  would save about ฿1,800 but runs FreeCAD noticeably slower, so it isn't on
+  this list.
+- **Check ArtronShop before RS** for the Pi: it was ฿208 cheaper on Dec 24.
 
 ## Can wait until the deck works
 
-Panel buttons, LEDs and rotary encoder, the full aviation connector set, the
+Panel buttons, LEDs and rotary encoder, the scroll module's Pico
+(`os/upgrades/scroll-module/`), the full aviation connector set, the
 privacy switch module, the comms module (NFC + LoRa), SDR, the net module, the
 camera module, the DIY trackball, an NVMe SSD, the RTC battery and the sling.
 They're all in `SHOPPING.md` and `docs/ADD-ONS.md`.

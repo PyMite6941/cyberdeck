@@ -2,6 +2,29 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-27 - Claude (cheaper first order + upstream catch-up)
+
+Matt asked to bring the price down without losing quality, and to check the
+upstream project from the video on his website (the DFCD assembly video).
+
+- **First order (`docs/FIRST-ORDER.md`):** about THB 13,000-16,500 (was
+  14,000-19,000): one USB-C-charging NP-F970 like the upstream build instead of
+  two packs plus a charger, Pololu D24V50F5 as a cheaper 5 A option (stops at
+  ~6.2 V), the upstream author's exact screen so it fits first time. Added the
+  hardware the upstream wiki uses that the list missed: M3x35 x8 for the
+  clamps, M6 bolts for the side rails, 3 USB cables for the rail plugs, a
+  release pin and two pen springs. Pi 5 4GB was dearer than 8GB at RS, so 8GB
+  stays.
+- **`hardware` submodule bumped** 2729937 -> 4a57a83: upstream's fuller
+  hardware BOM and `scroll.py` (Pico MicroPython USB mouse for the scroll
+  module).
+- **Scroll module (`os/upgrades/scroll-module/`, new):** the rail plugs carry
+  USB only, so the detachable scroll handle needs its own Pico; wiring for
+  upstream `scroll.py` (zoom/scroll/pan, middle/right click) and flashing.
+  PINOUT and os/README note that the GPIO encoder pins are only for an encoder
+  on the central unit.
+- POWER.md names the D24V50F5 option; SHOPPING marks the charger optional.
+
 ## 2026-12-27 - Claude (first order list)
 
 Matt said to get started on ordering.
