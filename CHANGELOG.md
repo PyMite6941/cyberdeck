@@ -2,6 +2,18 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-27 - Claude (first order list)
+
+Matt said to get started on ordering.
+
+- **`docs/FIRST-ORDER.md` (new):** the shortest parts list for a working deck
+  (Pi 5, cooler, SD card, buck + NP-F power, screen, keyboard, pointer, case
+  hardware, PETG), slow items first, ~THB 14,000-19,000, with checked prices
+  dated and estimates marked. Notes that the PMW3360 breakouts were out of
+  stock on 2026-12-27 (PMW3389 breakout fits the cradle but needs a firmware
+  change), so a used Trackman Marble is the easiest first pointer. Print order
+  while parts ship. Linked from GETTING-STARTED step 1.
+
 ## 2026-12-25 - Claude (add-on modules: DIY trackball + net module)
 
 Matt asked to look at add-ons such as the original mouse and USB/network
