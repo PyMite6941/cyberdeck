@@ -1,0 +1,24 @@
+{
+ "Central unit": {
+  "Screen release pin, 4 x 20 mm (cut from an M4 screw or rod)": 1,
+  "0B self-locking connector, panel socket": 6,
+  "10.7 x 4 mm countersunk ring for M3 (under the bottom rails)": 6,
+  "M3 x 16 countersunk screw": 6,
+  "M2 x 6 button-head screw": 2,
+  "M6 x 16 button-head screw (side rails)": 6,
+  "8 mm steel rod, 189 mm (screen slide)": 2,
+  "M3 x 6 countersunk screw": 10
+ },
+ "Battery module": {
+  "M3 x 16 countersunk screw": 6
+ },
+ "Trackball module": {
+  "M3 x 16 countersunk screw": 4
+ },
+ "Scroll module": {
+  "M3 x 16 countersunk screw": 4
+ },
+ "External connector module": {
+  "M3 x 16 countersunk screw": 4
+ }
+}
