@@ -15,7 +15,9 @@ Background: `docs/POWER.md`. Other boards compared: `BOM.md` → "Other Pi-sized
 ## 1. Order the parts
 
 Start with `docs/FIRST-ORDER.md`: the short list that makes a working deck,
-what to order first and what to print while it ships. The full list is
+what to order first and what to print while it ships. `docs/FIT-TEST.md`
+shows which part sizes fit the case (check the keyboard and screen there
+before buying), and `docs/HARDWARE.md` counts every screw. The full list is
 `SHOPPING.md`. The table at the top of Checklist B has the prices actually
 read from Thai shops on 2026-12-24; everything else is still an estimate, so
 tick each line and write the real price as you buy. Order the slow things first:

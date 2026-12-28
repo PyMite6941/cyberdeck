@@ -26,6 +26,7 @@ No part needs to be split.
 | hardware-custom / Comms module | 2 | 82 | 50 |
 | hardware-custom / Switch module (privacy switches) | 2 | 74 | 38 |
 | hardware-custom / Net module (v0 — measure your adapters first) | 2 | 104 | 59 |
+| hardware-custom / Hardware / Regulator mount plate | 1 | 80 | 17 |
 
 "Solid volume" is the part as if printed 100% solid: **~1,550 cm³ total**. With
 3 walls and 20% infill a part uses roughly half of that, so the whole deck is

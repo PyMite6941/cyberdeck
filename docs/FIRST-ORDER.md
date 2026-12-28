@@ -55,12 +55,20 @@ comes from the US, so order those on day one. Everything else is days away.
 
 - [ ] **10.1" IPS touch screen, 1280 × 800, HDMI + USB touch**: ~฿2,200–2,500
   for the upstream author's panel (see "Ways it stays cheap" below).
-  The screen frame was drawn around this panel. Cybertice's ฿3,450 screen is
-  1024 × 600 (*checked* 2026-12-24); buy it only if its outer size is about
-  229 × 149 mm.
+  The frame's pocket is 237 × 146 mm, so the panel's outer size must be
+  **235 × 143 mm** or smaller (the fit test in `docs/FIT-TEST.md`; a
+  229 × 149 mm panel doesn't fit). Cybertice's ฿3,450 screen is 1024 × 600
+  (*checked* 2026-12-24); buy it only if its outline drawing says
+  235 × 143 mm or less.
 - [ ] **Micro-HDMI 90° ribbon adapter + 50 cm HDMI ribbon**: ~฿150–250
-- [ ] **60–65% mechanical keyboard, 310 mm wide or less** (Royal Kludge R65
-  class): ~฿900–1,500. Measure before you buy; the keyboard bay is fixed.
+- [ ] **60% keyboard that comes apart**: ~฿900–1,500. The space under the
+  sliding screen is 286 × 95 mm and only **24.6 mm tall**, so no keyboard
+  fits in its own case (`docs/FIT-TEST.md`). Take it out of its case and
+  screw the inside part down, as the upstream builder did. A **low-profile**
+  60% (short switches) fits easily; a normal one is about 1.5 mm too tall
+  unless you fit low keycaps. Measure the bottom of its circuit board to the
+  top of the tallest key: 24 mm or less. A 65% board (about 320 mm wide)
+  doesn't fit.
 - [ ] **Pointer**, pick one:
   - **Used Logitech Trackman Marble** (Kaidee, Facebook Marketplace, eBay):
     ~฿800–1,500. The trackball module was drawn around it, so it just works.
@@ -78,16 +86,24 @@ comes from the US, so order those on day one. Everything else is days away.
 The upstream build guide (its GitHub wiki) uses these, so get them with the
 first order:
 
-- [ ] **M2.5 + M3 screws with heat-set inserts** (assortment): ~฿250–400
-- [ ] **M3 × 35 screws ×8** (one per picatinny clamp) and a few **M3 nuts**
-  (screen rod clamps): ~฿40–80
-- [ ] **M6 bolts** for the side rails (the "large M6 screws" in the guide;
-  count the holes on your printed rails): ~฿40–80
+Counted from the 3D models (full list with a 3D model of each:
+`docs/HARDWARE.md`):
+
+- [ ] **M2.5 + M3 heat-set inserts** (assortment): ~฿150–250
+- [ ] **M3 countersunk screws**: 24 × 16 mm, 10 × 6 mm, 4 × 35 mm (one per
+  picatinny clamp), plus a few M3 nuts: ~฿100–180
+- [ ] **M6 × 16 button-head screws ×6** for the side rails: ~฿40–80
+- [ ] **M2.5 × 8 hex standoffs ×4 + M2.5 × 5 screws ×8** for the Pi 5. The
+  fit test showed 5 mm standoffs would put the board on a screw head:
+  ~฿40–80
+- [ ] **M2 × 6 button-head screws ×2**: a few baht
 - [ ] **3 short USB-A cables** to wire the three rail plugs to the Pi, plus the
   cable that powers the screen: ~฿100–200 (or cut up old cables)
-- [ ] **A short M3 screw or threaded rod** for the screen-release pin, and
+- [ ] **A 4 × 20 mm pin** for the screen release (cut from an M4 screw or
+  rod), and
   **two springs from ballpoint pens** (screen release and antenna latch): free
-- [ ] **8 mm steel rods ×2 + LM8UU bearings** (screen slide): ~฿250–450
+- [ ] **8 mm steel rods ×2, 189 mm long + LM8UU bearings** (screen slide):
+  ~฿250–450
 - [ ] **PETG filament, 1.5 kg**: ~฿500–700
 
 ### Rough total

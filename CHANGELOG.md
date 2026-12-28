@@ -2,6 +2,29 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-28 - Claude (virtual fit test + hardware models)
+
+Matt asked to test the case dimensions with the parts inside, see pictures,
+and have 3D models of the case's screws and hardware.
+
+- **`os/image/fit_test.py` (new) + `docs/FIT-TEST.md`:** true-size models of
+  the first-order parts placed from the mounting holes found in the upstream
+  central unit STEP, intersected with every printed part. Pi 5 + Active Cooler
+  fits on M2.5 x 8 standoffs (a rail screw 6 mm proud under the board rules
+  out 5 mm ones); a 235x143 panel fits the 237x146 pocket, a 229x149 doesn't;
+  the keyboard space is 286x95x24.6 mm, so no keyboard fits in its case and
+  only a 60% board's inner part does (low-profile easily). Five rendered
+  pictures in `docs/images/fit-test/`; placed parts in `hardware-custom/Fit
+  test/`.
+- **`os/image/make_hardware.py` (new) + `docs/HARDWARE.md`:** counts every
+  modelled screw/pin/rod/connector in the 5 upstream modules (24 x M3x16
+  countersunk, 10 x M3x6, 6 x M6x16 button, 6 rings, 6 x 0B, 2 rods...) and
+  saves a STEP+STL of each kind in `hardware-custom/Hardware/`; adds M2.5x8
+  standoffs and a printable regulator mount plate.
+- FIRST-ORDER keyboard, screen and hardware lines corrected from the test
+  (M3x35 is x4, one per clamp, not x8). SIZING screen and keyboard numbers
+  replaced with measured ones. PRINTING-A1 lists the regulator plate.
+
 ## 2026-12-27 - Claude (cheaper first order + upstream catch-up)
 
 Matt asked to bring the price down without losing quality, and to check the
