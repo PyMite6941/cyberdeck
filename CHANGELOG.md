@@ -2,6 +2,17 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-29 - Claude (keyboard candidates in the fit test)
+
+Matt asked to find a keyboard that fits.
+
+- `fit_test.py` now also checks the Keychron K9 Pro in its case (287 x 97.5 x
+  23.5, Keychron spec: clears the screen base by 1 mm but rubs walls/ribs,
+  about 1.2 cm3, and needs the pegs cut) and a 60% board out of its case with
+  DSA keycaps (~23 mm, fits with 1.6 mm). K9 Max (25 mm), Redragon K614
+  (295 x 104) and Fantech Air61 (291 x 101) ruled out on their specs.
+  FIT-TEST and FIRST-ORDER updated.
+
 ## 2026-12-28 - Claude (virtual fit test + hardware models)
 
 Matt asked to test the case dimensions with the parts inside, see pictures,

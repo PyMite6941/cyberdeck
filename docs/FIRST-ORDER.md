@@ -65,8 +65,9 @@ comes from the US, so order those on day one. Everything else is days away.
   sliding screen is 286 × 95 mm and only **24.6 mm tall**, so no keyboard
   fits in its own case (`docs/FIT-TEST.md`). Take it out of its case and
   screw the inside part down, as the upstream builder did. A **low-profile**
-  60% (short switches) fits easily; a normal one is about 1.5 mm too tall
-  unless you fit low keycaps. Measure the bottom of its circuit board to the
+  60% (short switches) fits easily; a normal one fits with low **DSA**
+  keycaps (about 23 mm, 1.6 mm to spare) but is about 1.5 mm too tall with
+  the keycaps most boards ship with. Measure the bottom of its circuit board to the
   top of the tallest key: 24 mm or less. A 65% board (about 320 mm wide)
   doesn't fit.
 - [ ] **Pointer**, pick one:
