@@ -29,7 +29,7 @@ and `deck-gpio` on 2026-12-24.
 | GPIO13 | 33 | USB-lock switch | `deck-killswitch` |
 | GPIO14 | 8 | UART TX → fingerprint scanner RX | |
 | GPIO15 | 10 | UART RX ← fingerprint scanner TX | |
-| GPIO17 | 11 | Scroll encoder A | |
+| GPIO17 | 11 | Scroll encoder A | Only for an encoder on the central unit. The detachable scroll module uses its own Pico over USB: `os/upgrades/scroll-module/` |
 | GPIO21 | 40 | Soft-shutdown button (Pi 4 only) | **Moved from GPIO3**. Pi 5 uses its J2 power-button pads instead |
 | GPIO22 | 15 | Scroll encoder push (Enter) | |
 | GPIO23 | 16 | Screen button 1 (F1) | |
