@@ -61,15 +61,23 @@ comes from the US, so order those on day one. Everything else is days away.
   (*checked* 2026-12-24); buy it only if its outline drawing says
   235 × 143 mm or less.
 - [ ] **Micro-HDMI 90° ribbon adapter + 50 cm HDMI ribbon**: ~฿150–250
-- [ ] **60% keyboard that comes apart**: ~฿900–1,500. The space under the
-  sliding screen is 286 × 95 mm and only **24.6 mm tall**, so no keyboard
-  fits in its own case (`docs/FIT-TEST.md`). Take it out of its case and
-  screw the inside part down, as the upstream builder did. A **low-profile**
-  60% (short switches) fits easily; a normal one fits with low **DSA**
-  keycaps (about 23 mm, 1.6 mm to spare) but is about 1.5 mm too tall with
-  the keycaps most boards ship with. Measure the bottom of its circuit board to the
-  top of the tallest key: 24 mm or less. A 65% board (about 320 mm wide)
-  doesn't fit.
+- [ ] **60% keyboard inner part: circuit board + plate, standard 285 × 94.6 mm**
+  (sold as a "GK61 / GH60 hot-swap kit" or a 60% PCB + plate): about
+  ฿900–1,500 on Shopee or Lazada (*estimate*, not checked against one
+  listing). No case is needed: it sits on the printed keyboard tray under the
+  sliding screen (`docs/FIT-TEST.md`). Check three things on the listing:
+  - the board is the standard **285 × 94.6 mm** ("GH60 compatible");
+  - its **USB port is on the back edge within 40 mm of the left end** (the
+    case has a pocket there for the plug);
+  - keys: **MX-style switches with DSA keycaps** (flat, all one height).
+    The keycaps most boards ship with (Cherry or OSA profile) are about
+    2.5 mm too tall. The Keychron OSA sets that JIB and BNN sell are too
+    tall too; DSA sets are on Shopee/Lazada. A **low-profile** 60% also fits,
+    with more room.
+- [ ] **Short USB-C 90° "down" angle adapter** (or a down-angle cable) for the
+  keyboard, sticking out **8 mm or less** from the port, plus a 30 cm USB
+  cable to the Pi: ~฿80–150
+- [ ] **Thin double-sided tape** (not foam) for the keyboard tray: a few baht
 - [ ] **Pointer**, pick one:
   - **Used Logitech Trackman Marble** (Kaidee, Facebook Marketplace, eBay):
     ~฿800–1,500. The trackball module was drawn around it, so it just works.
@@ -91,12 +99,14 @@ Counted from the 3D models (full list with a 3D model of each:
 `docs/HARDWARE.md`):
 
 - [ ] **M2.5 + M3 heat-set inserts** (assortment): ~฿150–250
-- [ ] **M3 countersunk screws**: 24 × 16 mm, 10 × 6 mm, 4 × 35 mm (one per
-  picatinny clamp), plus a few M3 nuts: ~฿100–180
+- [ ] **M3 countersunk screws**: 20 × 16 mm, **4 × 14 mm** (the four rail
+  screws under the keyboard, so their tips stay below it), 10 × 6 mm,
+  4 × 35 mm (one per picatinny clamp), plus a few M3 nuts: ~฿100–180
 - [ ] **M6 × 16 button-head screws ×6** for the side rails: ~฿40–80
-- [ ] **M2.5 × 8 hex standoffs ×4 + M2.5 × 5 screws ×8** for the Pi 5. The
-  fit test showed 5 mm standoffs would put the board on a screw head:
-  ~฿40–80
+- [ ] **M2.5 × 16 screws ×4 + M2.5 nuts ×4** for the Pi 5, through the
+  **printed 8 mm Pi spacers** (`hardware-custom/Printed hardware/`). Brass
+  M2.5 × 8 standoffs + 8 × M2.5 × 5 screws work too if you'd rather buy
+  them. Not 5 mm: the board would sit on a screw tip: ~฿20–60
 - [ ] **M2 × 6 button-head screws ×2**: a few baht
 - [ ] **3 short USB-A cables** to wire the three rail plugs to the Pi, plus the
   cable that powers the screen: ~฿100–200 (or cut up old cables)

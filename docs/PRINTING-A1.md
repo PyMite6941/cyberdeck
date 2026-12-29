@@ -9,7 +9,7 @@ vertices.
 **Yes, every part fits the A1's 256 × 256 × 256 mm bed.** The biggest pieces
 (lower chassis halves, screen bases, screen frames, picatinny rail) are
 **214.7 mm** on their longest side, which leaves ~20 mm of margin on each side.
-No part needs to be split.
+Only the keyboard tray (284 mm) is split, into two halves.
 
 | Group | Files | Longest part (mm) | Solid volume (cm³) |
 |---|---|---|---|
@@ -27,11 +27,23 @@ No part needs to be split.
 | hardware-custom / Switch module (privacy switches) | 2 | 74 | 38 |
 | hardware-custom / Net module (v0 — measure your adapters first) | 2 | 104 | 59 |
 | hardware-custom / Hardware / Regulator mount plate | 1 | 80 | 17 |
+| hardware-custom / Printed hardware / Keyboard tray (left + right half) | 2 | 143 | 8 |
+| hardware-custom / Printed hardware / Pi spacers (print 4) + rail rings (print 6) | 2 | 11 | 3 |
+| hardware-custom / Printed hardware / Lower chassis left + right with short keyboard pegs | 2 (instead of the upstream lower chassis halves) | 215 | 213 |
 
 "Solid volume" is the part as if printed 100% solid: **~1,550 cm³ total**. With
 3 walls and 20% infill a part uses roughly half of that, so the whole deck is
 about **0.9 kg of filament**. Buy **1.5 kg** to cover supports, the dragchain,
 reprints and test pieces.
+
+Print the two `Lower chassis ... with short keyboard pegs` files from
+`hardware-custom/Printed hardware/` **instead of** the upstream lower chassis
+halves: the keyboard pegs are cut down so the keyboard tray fits, and the left
+half has a pocket for the keyboard's USB plug. They come as STL only (the
+upstream solids won't convert to 3MF cleanly); Bambu Studio opens them fine.
+The keyboard tray is 284 mm long, more than the bed, so it comes as two halves.
+Print the tray, spacers and rings in PETG, flat side down, 100% infill for the
+spacers and rings.
 
 Use `Right screen frame with LED` from `hardware-custom/` **instead of** the
 upstream `Rigth screen frame`, and the `GFPIO lid raised 12mm` instead of
