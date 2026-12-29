@@ -2,6 +2,28 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-29 - Claude (printed keyboard tray + printed hardware)
+
+Matt picked a 60% keyboard out of its case, asked to make sure everything
+fits, and to make the needed hardware as 3D prints.
+
+- **`os/image/make_printed_hardware.py` (new)** writes
+  `hardware-custom/Printed hardware/`: the keyboard tray (a 2 mm frame in two
+  halves, since 284 mm is longer than the A1 bed; drops over the keyboard
+  pegs, no screws), 8 mm Pi spacers (replace brass standoffs), the 10.7 x 4
+  rail rings, and both lower chassis halves with the keyboard pegs cut from
+  5 to 2 mm and a pocket in the left back wall for a down-angle USB plug.
+- **Fit test:** the bay is 95.3 mm deep at the top, so the board is centred
+  at z 47.65 (0.35 mm front and back). MX + DSA on the tray fits (1.0 mm
+  under the screen), low-profile fits (6.6 mm), MX + Cherry-height caps
+  don't (2.5 mm over). Hot-swap sockets anywhere under the board clear by
+  0.3 mm once the four rail screws under the keyboard are M3 x 14 instead of
+  M3 x 16 (a 16 mm tip stands 1 mm above the posts). Plate front corners may
+  need 1 mm filed off. Three new pictures (6-8).
+- FIT-TEST, HARDWARE, FIRST-ORDER, PRINTING-A1 and SIZING updated (M3 x 16
+  count 24 -> 20 plus 4 x M3 x 14; M2.5 x 16 + nuts for the Pi; USB-C
+  down-angle adapter; DSA keycaps; JIB/BNN Keychron OSA sets are too tall).
+
 ## 2026-12-29 - Claude (keyboard candidates in the fit test)
 
 Matt asked to find a keyboard that fits.

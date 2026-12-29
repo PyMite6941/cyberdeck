@@ -114,8 +114,50 @@ parts["Screen driver board (est.)"] = box(PCX - 50, PCX + 50, 9.0, 21.0, -10 - 3
 KEYBOARD_VARIANTS = [k for k in parts if k.startswith(("Keyboard", "Keychron", "10.1in"))]
 
 
+PRINTED = os.path.join(ROOT, "hardware-custom", "Printed hardware")
+# the keyboard tray (make_printed_hardware.py) and 60% boards on it. The tray is
+# a frame, so the PCB rests on it at y=-22 and hot-swap sockets (1.8 mm) hang
+# into its windows; the heights below are from the PCB's underside up.
+if os.path.exists(os.path.join(PRINTED, "Keyboard tray - assembled reference.step")):
+    PCB_BOTTOM = BOSS_TOP + 2.0
+    KZ0, KZ1 = 47.65 - 47.3, 47.65 + 47.3        # bay is 95.3 deep above y=-15
+    KX0, KX1 = 143.2 - 142.5, 143.2 + 142.5
+    parts["Keyboard tray (printed)"] = import_step(os.path.join(PRINTED, "Keyboard tray - assembled reference.step"))
+    for label, h in (("low-profile (Choc-style) switches and caps, 16", 16.0),
+                     ("MX switches + DSA caps, 21.6", 21.6),
+                     ("MX switches + Cherry-profile caps, 24.1", 24.1)):
+        kb = box(KX0, KX1, PCB_BOTTOM, PCB_BOTTOM + h, KZ0, KZ1)
+        # the upper chassis has ~1 mm rounded front corners; the plate's two
+        # front corners need the same 1 mm taken off with a file
+        for cx in (KX0, KX1 - 1.2):
+            kb -= box(cx, cx + 1.2, -15.5, PCB_BOTTOM + h + 1, KZ0 - 1, KZ0 + 1.2)
+        parts["60%% board on the tray, %s mm (est.)" % label] = kb
+    # hot-swap switch sockets hang 1.8 mm under the PCB, into the tray's
+    # windows. Worst case: a socket anywhere under the board.
+    # (a socket that lands on the tray itself is a trimming job, see FIT-TEST.md,
+    # so the tray's pads are taken out of this test along with the tray)
+    sockets = box(KX0, KX1, PCB_BOTTOM - 1.8, PCB_BOTTOM, KZ0, KZ1) - parts["Keyboard tray (printed)"]
+    for hx, hz in KB_HOLES:
+        sockets -= Pos(hx, PCB_BOTTOM - 1, hz) * Rot(90, 0, 0) * Cylinder(5.0, 4.0)
+    parts["Hot-swap sockets under the board, anywhere (worst case)"] = sockets
+    KEYBOARD_VARIANTS += [k for k in parts if k.startswith(("60% board on", "Hot-swap"))]
+
+
 def main():
     chassis = import_step(STEP).solids()
+    # the four M3 x 16 rail screws under the keyboard poke 1 mm above the
+    # keyboard posts; docs/HARDWARE.md swaps them for M3 x 14 (tip 1 mm below)
+    for i, sol in enumerate(chassis):
+        b = sol.bounding_box()
+        if (abs(b.max.Y + 23.0) < 0.05 and abs(b.size.Y - 16.0) < 0.2 and b.size.X < 6
+                and 0 < b.center().X < 290 and -5 < b.center().Z < 101):
+            chassis[i] = Pos(0, -2.0, 0) * sol
+    # use the lower chassis halves without the keyboard pegs, if they've been made
+    for idx, name in ((11, "Lower chassis left with short keyboard pegs"),
+                      (10, "Lower chassis right with short keyboard pegs")):
+        f = os.path.join(PRINTED, name + ".step")
+        if os.path.exists(f):
+            chassis[idx] = import_step(f).solids()[0]
     lines = ["Fit test against %s" % os.path.basename(STEP), ""]
     results = {}
     for name, part in parts.items():

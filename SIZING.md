@@ -24,8 +24,9 @@ bounding boxes of the upstream STEP assemblies, all values in mm).
 - **Keyboard bay**: hides under the sliding screen inside the central unit.
   Measured 2026-12-28: **286 × 95 mm and 24.6 mm tall** above its six screw
   posts. No keyboard fits in its own case; a 60% keyboard's inner part
-  (285 × 94.6 mm) does, low-profile easily, normal height only with low
-  keycaps. 65% and TKL boards are too wide (`docs/FIT-TEST.md`).
+  (285 × 94.6 mm) does, on the printed keyboard tray: low-profile easily,
+  MX switches only with DSA keycaps (1.0 mm to spare). 65% and TKL boards
+  are too wide (`docs/FIT-TEST.md`).
 - **Battery module** (91 × 65 × 101 mm) is moulded around the **Sony NP-F
   format** (NP-F970: 70.8 × 38.4 × 58.9 mm + contact plate + release). Other
   battery types need a redesigned module.
