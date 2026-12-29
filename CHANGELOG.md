@@ -2,6 +2,97 @@
 
 Every addition/change to this project gets an entry: date, who (human or agent), what, why.
 
+## 2026-12-29 - Claude (printed keyboard tray + printed hardware)
+
+Matt picked a 60% keyboard out of its case, asked to make sure everything
+fits, and to make the needed hardware as 3D prints.
+
+- **`os/image/make_printed_hardware.py` (new)** writes
+  `hardware-custom/Printed hardware/`: the keyboard tray (a 2 mm frame in two
+  halves, since 284 mm is longer than the A1 bed; drops over the keyboard
+  pegs, no screws), 8 mm Pi spacers (replace brass standoffs), the 10.7 x 4
+  rail rings, and both lower chassis halves with the keyboard pegs cut from
+  5 to 2 mm and a pocket in the left back wall for a down-angle USB plug.
+- **Fit test:** the bay is 95.3 mm deep at the top, so the board is centred
+  at z 47.65 (0.35 mm front and back). MX + DSA on the tray fits (1.0 mm
+  under the screen), low-profile fits (6.6 mm), MX + Cherry-height caps
+  don't (2.5 mm over). Hot-swap sockets anywhere under the board clear by
+  0.3 mm once the four rail screws under the keyboard are M3 x 14 instead of
+  M3 x 16 (a 16 mm tip stands 1 mm above the posts). Plate front corners may
+  need 1 mm filed off. Three new pictures (6-8).
+- FIT-TEST, HARDWARE, FIRST-ORDER, PRINTING-A1 and SIZING updated (M3 x 16
+  count 24 -> 20 plus 4 x M3 x 14; M2.5 x 16 + nuts for the Pi; USB-C
+  down-angle adapter; DSA keycaps; JIB/BNN Keychron OSA sets are too tall).
+
+## 2026-12-29 - Claude (keyboard candidates in the fit test)
+
+Matt asked to find a keyboard that fits.
+
+- `fit_test.py` now also checks the Keychron K9 Pro in its case (287 x 97.5 x
+  23.5, Keychron spec: clears the screen base by 1 mm but rubs walls/ribs,
+  about 1.2 cm3, and needs the pegs cut) and a 60% board out of its case with
+  DSA keycaps (~23 mm, fits with 1.6 mm). K9 Max (25 mm), Redragon K614
+  (295 x 104) and Fantech Air61 (291 x 101) ruled out on their specs.
+  FIT-TEST and FIRST-ORDER updated.
+
+## 2026-12-28 - Claude (virtual fit test + hardware models)
+
+Matt asked to test the case dimensions with the parts inside, see pictures,
+and have 3D models of the case's screws and hardware.
+
+- **`os/image/fit_test.py` (new) + `docs/FIT-TEST.md`:** true-size models of
+  the first-order parts placed from the mounting holes found in the upstream
+  central unit STEP, intersected with every printed part. Pi 5 + Active Cooler
+  fits on M2.5 x 8 standoffs (a rail screw 6 mm proud under the board rules
+  out 5 mm ones); a 235x143 panel fits the 237x146 pocket, a 229x149 doesn't;
+  the keyboard space is 286x95x24.6 mm, so no keyboard fits in its case and
+  only a 60% board's inner part does (low-profile easily). Five rendered
+  pictures in `docs/images/fit-test/`; placed parts in `hardware-custom/Fit
+  test/`.
+- **`os/image/make_hardware.py` (new) + `docs/HARDWARE.md`:** counts every
+  modelled screw/pin/rod/connector in the 5 upstream modules (24 x M3x16
+  countersunk, 10 x M3x6, 6 x M6x16 button, 6 rings, 6 x 0B, 2 rods...) and
+  saves a STEP+STL of each kind in `hardware-custom/Hardware/`; adds M2.5x8
+  standoffs and a printable regulator mount plate.
+- FIRST-ORDER keyboard, screen and hardware lines corrected from the test
+  (M3x35 is x4, one per clamp, not x8). SIZING screen and keyboard numbers
+  replaced with measured ones. PRINTING-A1 lists the regulator plate.
+
+## 2026-12-27 - Claude (cheaper first order + upstream catch-up)
+
+Matt asked to bring the price down without losing quality, and to check the
+upstream project from the video on his website (the DFCD assembly video).
+
+- **First order (`docs/FIRST-ORDER.md`):** about THB 13,000-16,500 (was
+  14,000-19,000): one USB-C-charging NP-F970 like the upstream build instead of
+  two packs plus a charger, Pololu D24V50F5 as a cheaper 5 A option (stops at
+  ~6.2 V), the upstream author's exact screen so it fits first time. Added the
+  hardware the upstream wiki uses that the list missed: M3x35 x8 for the
+  clamps, M6 bolts for the side rails, 3 USB cables for the rail plugs, a
+  release pin and two pen springs. Pi 5 4GB was dearer than 8GB at RS, so 8GB
+  stays.
+- **`hardware` submodule bumped** 2729937 -> 4a57a83: upstream's fuller
+  hardware BOM and `scroll.py` (Pico MicroPython USB mouse for the scroll
+  module).
+- **Scroll module (`os/upgrades/scroll-module/`, new):** the rail plugs carry
+  USB only, so the detachable scroll handle needs its own Pico; wiring for
+  upstream `scroll.py` (zoom/scroll/pan, middle/right click) and flashing.
+  PINOUT and os/README note that the GPIO encoder pins are only for an encoder
+  on the central unit.
+- POWER.md names the D24V50F5 option; SHOPPING marks the charger optional.
+
+## 2026-12-27 - Claude (first order list)
+
+Matt said to get started on ordering.
+
+- **`docs/FIRST-ORDER.md` (new):** the shortest parts list for a working deck
+  (Pi 5, cooler, SD card, buck + NP-F power, screen, keyboard, pointer, case
+  hardware, PETG), slow items first, ~THB 14,000-19,000, with checked prices
+  dated and estimates marked. Notes that the PMW3360 breakouts were out of
+  stock on 2026-12-27 (PMW3389 breakout fits the cradle but needs a firmware
+  change), so a used Trackman Marble is the easiest first pointer. Print order
+  while parts ship. Linked from GETTING-STARTED step 1.
+
 ## 2026-12-25 - Claude (add-on modules: DIY trackball + net module)
 
 Matt asked to look at add-ons such as the original mouse and USB/network
