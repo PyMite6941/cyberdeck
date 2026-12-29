@@ -26,7 +26,9 @@ the lower chassis first to check your printer's tolerances on the real thing.
 | Screen driver board (~100 × 60 × 12) | Fits | 2.4 mm |
 | **Keyboard in its own case** (NOS C-450 290 × 99.5 × 37, or a 60% case 293 × 102 × 38) | **Doesn't fit** | — |
 | 60% keyboard **out of its case**, normal switches (~26 mm) | **Doesn't fit** (about 1.5 mm too tall) | — |
+| 60% keyboard **out of its case**, normal switches + low DSA keycaps (~23 mm) | Fits | 1.6 mm above it |
 | 60% keyboard **out of its case**, low-profile switches (~18 mm) | Fits | 6.6 mm above it |
+| Keychron K9 Pro **in its own case** (287 × 97.5 × 23.5, Keychron spec) | **Only with trimming**: 1 mm under the screen base, but it touches the walls and ribs in a few places (about 1.2 cm³ in all) and needs the six pegs cut off | — |
 
 ## What each result means for buying
 
@@ -64,6 +66,12 @@ and only **24.6 mm tall** above the six posts the keyboard screws to. So:
   close: measure from the bottom of the circuit board to the top of the
   tallest key before you commit.
 - A **low-profile 60%** (short, flat switches) fits with room to spare.
+- The one ready-made keyboard that comes close in its own case is the
+  **Keychron K9 Pro** (low-profile, 23.5 mm tall with keycaps). It clears the
+  screen base by 1 mm but rubs the walls and ribs in a few places, and the
+  six pegs would have to be cut off. It wasn't found in Thai shops on
+  2026-12-29 and was out of stock on Keychron's own site. The K9 Max is
+  25 mm tall, so it doesn't fit.
 - The six posts are placed for the upstream author's NOS C-450 keyboard. Any
   other keyboard's screw holes will be somewhere else, so it needs a printed
   adapter plate (easy to make once you've picked the keyboard and measured its

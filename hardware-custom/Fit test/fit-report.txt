@@ -7,6 +7,8 @@ Keyboard in its case, 290x99.5x37              COLLIDES   overlap 31.33 cm3  nea
 Keyboard in a GH60 case, 293x102x38            COLLIDES   overlap 32.28 cm3  nearest gap -
 Keyboard out of its case, MX, 285x94.6x26 (est.) COLLIDES   overlap 10.31 cm3  nearest gap -
 Keyboard out of its case, low-profile, 285x94.6x18 (est.) COLLIDES   overlap 0.01 cm3  nearest gap -
+Keychron K9 Pro in its case, 287x97.5x23.5     COLLIDES   overlap 1.12 cm3  nearest gap -
+Keyboard out of its case, MX + DSA caps, 285x94.6x23 (est.) COLLIDES   overlap 0.01 cm3  nearest gap -
 Pololu 5 V regulator                           FITS       overlap 0.00 cm3  nearest gap 0.0 mm
 10.1in panel 235x143 (est.)                    FITS       overlap 0.00 cm3  nearest gap 0.1 mm
 10.1in panel 229x149 (est.)                    COLLIDES   overlap 2.14 cm3  nearest gap -

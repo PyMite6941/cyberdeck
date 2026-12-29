@@ -76,10 +76,22 @@ parts["Keyboard out of its case, MX, 285x94.6x26 (est.)"] = box(
 # d) a low-profile 60% (short Choc-type switches) out of its case, ~18 mm
 parts["Keyboard out of its case, low-profile, 285x94.6x18 (est.)"] = box(
     KB_CX - 142.5, KB_CX + 142.5, BOSS_TOP, BOSS_TOP + 18.0, KB_CZ - 47.3, KB_CZ + 47.3)
+# e) Keychron K9 Pro, low-profile 60% IN its own case: 287 x 97.5 mm, 13.3 mm
+#    tall at the back without keycaps, 23.5 mm with them (Keychron's spec,
+#    read 2026-12-29). Modelled as the case box plus a keycap block 2 mm in
+#    from each edge. Sits on the boss shoulders; the six 5 mm pegs must be
+#    trimmed off for it (checked separately below).
+K9_CZ = 49.3      # case Z 0.55..98.05 (bay floor 0..101); keycaps stay inside the 96.4 lip
+k9 = box(KB_CX - 143.5, KB_CX + 143.5, BOSS_TOP, BOSS_TOP + 13.3, K9_CZ - 48.75, K9_CZ + 48.75)
+k9 += box(KB_CX - 141.5, KB_CX + 141.5, BOSS_TOP + 13.3, BOSS_TOP + 23.5, K9_CZ - 46.75, K9_CZ + 46.75)
+parts["Keychron K9 Pro in its case, 287x97.5x23.5"] = k9
+# f) a GH60-size 60% board out of its case with low DSA keycaps, ~23 mm (est.)
+parts["Keyboard out of its case, MX + DSA caps, 285x94.6x23 (est.)"] = box(
+    KB_CX - 142.5, KB_CX + 142.5, BOSS_TOP, BOSS_TOP + 23.0, KB_CZ - 47.3, KB_CZ + 47.3)
 # The bosses carry 4 mm pegs that go up into the keyboard's own screw holes, so
 # cut matching holes in the out-of-case keyboard models (as the real one has).
 KB_HOLES = [(18.7, 17.9), (24.2, 86.9), (134.1, 17.9), (143.4, 91.7), (248.5, 17.9), (262.2, 86.9)]
-for k in [k for k in parts if k.startswith("Keyboard out")]:
+for k in [k for k in parts if k.startswith(("Keyboard out", "Keychron"))]:
     for hx, hz in KB_HOLES:
         parts[k] = parts[k] - Pos(hx, BOSS_TOP + 6, hz) * Rot(90, 0, 0) * Cylinder(2.6, 12)
 
@@ -99,7 +111,7 @@ parts["10.1in panel 235x143 (est.)"] = box(PCX - 117.5, PCX + 117.5, 21.0, 26.5,
 parts["10.1in panel 229x149 (est.)"] = box(PCX - 114.5, PCX + 114.5, 21.0, 26.5, PCZ - 74.5, PCZ + 74.5)
 parts["Screen driver board (est.)"] = box(PCX - 50, PCX + 50, 9.0, 21.0, -10 - 30, -10 + 30)
 
-KEYBOARD_VARIANTS = [k for k in parts if k.startswith(("Keyboard", "10.1in"))]
+KEYBOARD_VARIANTS = [k for k in parts if k.startswith(("Keyboard", "Keychron", "10.1in"))]
 
 
 def main():
