@@ -36,7 +36,9 @@ with little spare.
 (buck) regulator that works from ≥5.5 V input**, e.g. the **Pololu D36V50F5**
 (5.5–50 V in, 5 V out, 5.5 A typical, 25 × 25 mm;
 <https://www.pololu.com/product/4091>; US$44.95 on Pololu, sold in Thailand
-through DigiKey Marketplace). Wire its output to the Pi's 5 V + GND header pins
+through DigiKey Marketplace). The cheaper **Pololu D24V50F5** (US$32.95, 5 A,
+6–38 V in) also works; it needs about 6.2 V in at full load, so it gives up
+the last few percent of a nearly flat NP-F pack (2026-12-27). Wire its output to the Pi's 5 V + GND header pins
 and the screen/USB hub, then set:
 
 ```ini
