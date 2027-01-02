@@ -182,7 +182,7 @@ three things that would have stopped a real build, plus missing docs.
   ROCK 5C fits the bay but drops Raspberry Pi OS, so the `os/` layer breaks.
 - **Printing (`docs/PRINTING-A1.md`, new):** measured all 86 `.3mf` parts -
   largest 214.7 mm, all fit the A1's 256 mm bed; ~1,550 cm3 solid ~ 0.9 kg at
-  normal settings; PETG for load-bearing parts (Bangkok heat), A1 settings,
+  normal settings; PETG for load-bearing parts (hot climate), A1 settings,
   inserts, print order.
 - **`docs/GETTING-STARTED.md` (new):** buy -> print -> bench test -> install ->
   wire -> radios -> assemble, linking the docs above. README points to it.

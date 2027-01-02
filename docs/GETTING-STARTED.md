@@ -1,7 +1,7 @@
 # From parts to a working deck — the order to do things
 
 This is the path through the repo, start to finish. Each step links to the doc
-with the details. Written 2026-12-24 for a Bangkok build on a Bambu Lab A1.
+with the details. Written 2026-12-24 for a build on a Bambu Lab A1.
 
 ## 0. Pick the board (one decision changes the power parts)
 

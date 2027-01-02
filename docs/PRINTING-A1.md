@@ -52,7 +52,7 @@ upstream `Rigth screen frame`, and the `GFPIO lid raised 12mm` instead of
 
 ## Which plastic
 
-Bangkok heat is the deciding factor. PLA starts to soften around 55–60 °C,
+Heat is the deciding factor. PLA starts to soften around 55–60 °C,
 which a deck left in a car or in direct sun can reach.
 
 | Parts | Plastic | Why |
