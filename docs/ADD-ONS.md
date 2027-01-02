@@ -6,8 +6,9 @@ building, what each is for, and where it stands. Started 2026-12-25.
 
 | Add-on | What it gives you | Status | Files |
 |---|---|---|---|
-| **DIY trackball electronics** | Replaces the discontinued Logitech Trackman Marble: Pi Pico + PMW3360 sensor, shows up as a normal USB mouse | **Started** — firmware done and tested with fake hardware; printed sensor carrier next | `os/upgrades/trackball-module/` |
+| **DIY trackball electronics** | Replaces the discontinued Logitech Trackman Marble: Pi Pico + PMW3360 sensor, shows up as a normal USB mouse | **Designed** — firmware tested with fake hardware; printed sensor cradle drops in where the Marble cup sat (zero overlap checked); not yet built on real parts | `os/upgrades/trackball-module/`, `hardware-custom/Trackball module/` |
 | **Net module** | Second wired Ethernet port (RJ45) + a monitor-mode Wi-Fi adapter with an external antenna | **Started** — v0 printable pod + setup guide; measure your adapters before printing | `os/upgrades/net-module/`, `hardware-custom/Net module/` |
+| **Camera module** | USB camera in a rail pod with a sliding privacy shutter; port plan so every module still plugs in. CSI Pi camera option documented | **Started** — printable pod + guide (2026-12-26); camera board not yet chosen | `os/upgrades/camera-module/`, `hardware-custom/Camera module/` |
 | **Scroll module electronics** | Pi Pico in the left-side scroll handle: zoom, scroll, pan, middle and right click over USB (upstream `scroll.py`) | **Documented** (2026-12-27) from upstream; not built yet | `os/upgrades/scroll-module/`, `hardware/scroll.py` |
 | Comms module | NFC/RFID + LoRa (AS923) through a Pi Pico | Built (design + firmware) | `os/upgrades/comms-module/` |
 | Switch module | Wi-Fi / Bluetooth / USB kill switches | Built (design + software) | `docs/KILL-SWITCHES.md` |

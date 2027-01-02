@@ -30,8 +30,10 @@ Only the keyboard tray (284 mm) is split, into two halves.
 | hardware-custom / Printed hardware / Keyboard tray (left + right half) | 2 | 143 | 8 |
 | hardware-custom / Printed hardware / Pi spacers (print 4) + rail rings (print 6) | 2 | 11 | 3 |
 | hardware-custom / Printed hardware / Lower chassis left + right with short keyboard pegs | 2 (instead of the upstream lower chassis halves) | 215 | 213 |
+| hardware-custom / Trackball module (sensor cradle, replaces the Marble cup) | 1 | 52 | 18 |
+| hardware-custom / Camera module (body, lid, shutter) | 3 | 48 | 29 |
 
-"Solid volume" is the part as if printed 100% solid: **~1,550 cm³ total**. With
+"Solid volume" is the part as if printed 100% solid: **~1,600 cm³ total**. With
 3 walls and 20% infill a part uses roughly half of that, so the whole deck is
 about **0.9 kg of filament**. Buy **1.5 kg** to cover supports, the dragchain,
 reprints and test pieces.
