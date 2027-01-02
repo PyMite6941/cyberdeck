@@ -53,7 +53,7 @@ Exact upstream product links: `hardware/Hardware list.md`. Specs rationale:
 
 ## Checked Thai prices — 2026-12-24
 
-Real prices read from Thai shop pages on 2026-12-24 (Bangkok). Everything in
+Real prices read from Thai shop pages on 2026-12-24. Everything in
 Checklists A and B below is still a June 2026 **estimate** unless it appears in
 this table. Prices include VAT unless noted. Cytron Thailand (the official Pi
 distributor) was not readable that day (its site sits behind a human check), so
@@ -104,7 +104,7 @@ markup.*
 - [ ] Logitech Marble trackball (used, eBay/Kaidee if not on Shopee) — ~฿800–1,500
 - [ ] EC11 encoder w/ click — ~฿30–60
 - [ ] NP-F970 10050 mAh ×2 — ~฿900–1,400 each
-- [ ] NP-F dual charger — ~฿400–600
+- [ ] NP-F dual charger — ~฿400–600 *(skip it if your packs have a USB-C charging port, like the upstream build's)*
 - [ ] USB microphone (mini/lavalier, class-compliant) — ~฿150–350 *(deck-whisper voice recorder)*
 
 ### Electronics small parts

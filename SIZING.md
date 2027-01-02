@@ -17,12 +17,16 @@ bounding boxes of the upstream STEP assemblies, all values in mm).
 - **Full deployed footprint** ≈ **545 mm wide** (335 central + ~108 + ~101 side
   modules) × ~81 mm deep × ~227 mm tall. It's a chunky shoulder-strap device,
   not a laptop.
-- **Screen bay**: the 335 mm-wide central unit is built around a **10.1″ panel**
-  (active area ~217 × 136 mm, outer ~229 × 149 mm). A bigger panel will not fit;
-  a smaller one leaves visible gaps in the printed frame.
-- **Keyboard bay**: hides under the sliding screen inside the central unit —
-  usable width is ~315 mm. A **60–65% / "mini" mechanical board** (~293–310 mm,
-  like the NOS C-450 Mini) fits; a TKL (~360 mm) does **not**.
+- **Screen bay**: the 335 mm-wide central unit is built around a **10.1″ panel**.
+  The frame pocket measures **237 × 146 mm** (fit test 2026-12-28,
+  `docs/FIT-TEST.md`), so the panel's outer size must be **235 × 143 mm** or
+  less; a 229 × 149 mm panel does not fit.
+- **Keyboard bay**: hides under the sliding screen inside the central unit.
+  Measured 2026-12-28: **286 × 95 mm and 24.6 mm tall** above its six screw
+  posts. No keyboard fits in its own case; a 60% keyboard's inner part
+  (285 × 94.6 mm) does, on the printed keyboard tray: low-profile easily,
+  MX switches only with DSA keycaps (1.0 mm to spare). 65% and TKL boards
+  are too wide (`docs/FIT-TEST.md`).
 - **Battery module** (91 × 65 × 101 mm) is moulded around the **Sony NP-F
   format** (NP-F970: 70.8 × 38.4 × 58.9 mm + contact plate + release). Other
   battery types need a redesigned module.

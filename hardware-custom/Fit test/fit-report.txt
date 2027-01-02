@@ -1,0 +1,27 @@
+Fit test against Central unit.step
+
+Pi 5 board                                     FITS       overlap 0.00 cm3  nearest gap 2.0 mm
+Pi 5 USB/Ethernet                              FITS       overlap 0.00 cm3  nearest gap 4.0 mm
+Pi 5 Active Cooler                             FITS       overlap 0.00 cm3  nearest gap 3.6 mm
+Keyboard in its case, 290x99.5x37              COLLIDES   overlap 31.33 cm3  nearest gap -
+Keyboard in a GH60 case, 293x102x38            COLLIDES   overlap 32.28 cm3  nearest gap -
+Keyboard out of its case, MX, 285x94.6x26 (est.) COLLIDES   overlap 10.31 cm3  nearest gap -
+Keyboard out of its case, low-profile, 285x94.6x18 (est.) COLLIDES   overlap 0.00 cm3  nearest gap -
+Keychron K9 Pro in its case, 287x97.5x23.5     COLLIDES   overlap 0.94 cm3  nearest gap -
+Keyboard out of its case, MX + DSA caps, 285x94.6x23 (est.) COLLIDES   overlap 0.00 cm3  nearest gap -
+Pololu 5 V regulator                           FITS       overlap 0.00 cm3  nearest gap 0.0 mm
+10.1in panel 235x143 (est.)                    FITS       overlap 0.00 cm3  nearest gap 0.1 mm
+10.1in panel 229x149 (est.)                    COLLIDES   overlap 2.14 cm3  nearest gap -
+Screen driver board (est.)                     FITS       overlap 0.00 cm3  nearest gap 2.4 mm
+Keyboard tray (printed)                        FITS       overlap 0.00 cm3  nearest gap 0.0 mm
+60% board on the tray, low-profile (Choc-style) switches and caps, 16 mm (est.) FITS       overlap 0.00 cm3  nearest gap 0.0 mm
+60% board on the tray, MX switches + DSA caps, 21.6 mm (est.) FITS       overlap 0.00 cm3  nearest gap 0.0 mm
+60% board on the tray, MX switches + Cherry-profile caps, 24.1 mm (est.) COLLIDES   overlap 11.04 cm3  nearest gap -
+Hot-swap sockets under the board, anywhere (worst case) FITS       overlap 0.00 cm3  nearest gap 0.3 mm
+
+Pi bay height (floor to screen base): 29.6 mm
+Pi 5 + cooler top at y=-5.7, USB top at y=-3.4 -> 4.0 mm under the screen base
+Keyboard bay: 286.4 x 100.5 mm (292 x 100.5 below y=-15), 24.6 mm from the bosses to the screen base
+Two rail screws come up through the floor under the keyboard at (68.2, 71.3)
+and (218.2, 71.3) with their tops at y=-23: 1 mm above the keyboard bosses.
+They only touch a keyboard whose underside is flat right there.
