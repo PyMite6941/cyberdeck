@@ -53,7 +53,7 @@ Exact upstream product links: `hardware/Hardware list.md`. Specs rationale:
 
 ## Checked Thai prices — 2026-12-24
 
-Real prices read from Thai shop pages on 2026-12-24 (Bangkok). Everything in
+Real prices read from Thai shop pages on 2026-12-24. Everything in
 Checklists A and B below is still a June 2026 **estimate** unless it appears in
 this table. Prices include VAT unless noted. Cytron Thailand (the official Pi
 distributor) was not readable that day (its site sits behind a human check), so

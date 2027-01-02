@@ -3,7 +3,7 @@
 This is the shortest list that gets you a deck that boots, runs on its own
 battery, has a screen, a keyboard and a pointer, and closes up in its printed
 case. The add-on modules, panel buttons, radios and sensors can all come later:
-the deck works without them. Written 2026-12-27 for a Bangkok build.
+the deck works without them. Written 2026-12-27.
 
 **You place the orders and pay.** Prices marked *checked* were read from the
 shop's own page (date given). Everything else is an estimate from
